@@ -65,9 +65,18 @@ dialog{border:0;border-radius:22px;background:var(--c1);color:var(--ink);padding
 nav{display:grid;grid-template-columns:repeat(4,1fr);background:#081519;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--c2)}nav button{display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:700;color:#8fadb2;padding:6px 0;border-radius:12px}nav svg{width:26px;height:26px;fill:currentColor}nav [aria-current=true]{color:var(--p0)}
 </style>
 <div class="pg" id="v1" hidden></div><div class="pg" id="v2" hidden></div><div class="pg" id="v3" hidden></div>
+<style>
+nav.vijf{grid-template-columns:repeat(5,1fr)}#ct{position:relative}#ct[hidden]{display:none}#cn{position:absolute;top:1px;left:calc(50% + 5px);min-width:20px;height:20px;border-radius:10px;background:var(--hot);color:#1c0600;font:700 13px/20px Barlow,sans-serif;padding:0 5px}
+#v4{display:flex;flex-direction:column;min-height:100%;padding-bottom:0;gap:14px}#v4[hidden]{display:none}#cl{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:5px}
+.dg{text-align:center;color:var(--mut);font-size:14px;font-weight:600;margin:12px 0 4px}
+.ms{max-width:82%;align-self:flex-start;background:var(--c1);border-radius:18px 18px 18px 5px;padding:9px 13px;box-shadow:0 3px 0 #08161b;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:3px}.ms.ik{align-self:flex-end;background:var(--c);color:#171204;border-radius:18px 18px 5px 18px;box-shadow:0 3px 0 #0005}.ms small{float:right;font-size:13px;opacity:.75;margin:5px 0 0 10px}
+#cf{position:sticky;bottom:0;background:var(--bg);display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0 14px;align-items:end}#cf textarea{font:inherit;font-size:17px;border:2px solid var(--c2);border-radius:14px;background:#081519;color:var(--ink);padding:10px 14px;min-height:48px;max-height:130px;resize:none;width:100%}#cf .b{padding:10px 16px 11px}
+.toets nav{display:none}
+</style>
+<div class="pg" id="v4" hidden><h2 id="ck">Chat</h2><div id="cm"></div><div id="cl" aria-live="polite"></div><form id="cf"><textarea id="ci" rows="1" maxlength="1000" placeholder="Typ een bericht" aria-label="Bericht"></textarea><button class="b">Stuur</button></form></div>
 <input type="file" id="file" hidden></main>
 <p id="msg" role="status"></p>
-<nav id="nav"><button data-t="0" aria-current="true"><svg viewBox="0 0 24 24"><path d="M2 20 9.5 6l4 7 2-3L22 20z"/></svg>Vandaag</button><button data-t="1"><svg viewBox="0 0 24 24"><path d="M3 21V11h5v10zm6.500 0V4h5v17zM16 21v-7h5v7z"/></svg>Duel</button><button data-t="2"><svg viewBox="0 0 24 24"><path d="M3 4h5v5H3zm6.500 0h5v5h-5zM16 4h5v5h-5zM3 10.500h5v5H3zm6.500 0h5v5h-5zm6.500 0h5v5h-5zM3 17h5v4H3zm6.500 0h5v4h-5z"/></svg>Dagen</button><button data-t="3"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>Ik</button></nav>
+<nav id="nav"><button data-t="0" aria-current="true"><svg viewBox="0 0 24 24"><path d="M2 20 9.5 6l4 7 2-3L22 20z"/></svg>Vandaag</button><button data-t="1"><svg viewBox="0 0 24 24"><path d="M3 21V11h5v10zm6.500 0V4h5v17zM16 21v-7h5v7z"/></svg>Duel</button><button data-t="4" id="ct" hidden><svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-6 5v-5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg><em id="cn" hidden></em>Chat</button><button data-t="2"><svg viewBox="0 0 24 24"><path d="M3 4h5v5H3zm6.500 0h5v5h-5zM16 4h5v5h-5zM3 10.500h5v5H3zm6.500 0h5v5h-5zm6.500 0h5v5h-5zM3 17h5v4H3zm6.500 0h5v4h-5z"/></svg>Dagen</button><button data-t="3"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>Ik</button></nav>
 <dialog id="dlg"><h2 id="dlt"></h2><div id="dlb"></div><button class="b g" id="dlx">Sluiten</button></dialog></div>
 <!--CFG--><script src="config.js"></script><!--/CFG-->
 <script src="app.js"></script></body></html>

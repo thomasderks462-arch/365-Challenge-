@@ -10,6 +10,12 @@ Samen met een vriend een berg van 365 treden beklimmen. Elke dag gaat er één g
 4. Thomas opent de app in Safari en kiest **Thomas** en tikt op **Kopieer link voor Benjamin**. Benjamin opent die link in Safari en is dan meteen Benjamin. 
 5. Kies daarna pas allebei **Deel > Zet op beginscherm**. Zo onthoudt het icoon wie je bent.
 
+## Chat en meldingen
+
+1. Plak `chat.sql` in de Supabase **SQL Editor** en klik op **Run**.
+2. Maak in Supabase bij **Edge Functions** een functie met de naam `melding`, plak de code uit `supabase/functions/melding/index.ts` en klik op **Deploy**. Zet daarna bij de functie **Verify JWT** uit.
+3. Open de app vanaf je beginscherm, ga naar **Chat** en tik op **Meldingen aanzetten**. Op een iPhone kan dat vanaf iOS 16.4.
+
 Zolang `config.js` leeg is, werkt de app als proef op één toestel.
 
 ## Goed om te weten

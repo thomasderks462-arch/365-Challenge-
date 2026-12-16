@@ -1,4 +1,5 @@
-import{ch,MS,SO}from"./challenges.js";import{backend,ls}from"./backend.js";import{berg}from"./scene.js";
+import{ch,MS,SO}from"./challenges.js";import{backend,ls}from"./backend.js";import{berg}from"./scene.js";import{chat}from"./chat.js";
+const naarChat=location.hash==="#chat";let K=null;
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),LN=["Easy","Average","Hard"],still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const SLOT=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h2v11H5V10zm2.500 0h5V7a2.500 2.500 0 0 0-5 0z"/></svg>`;
 const NAMES=window.CHALLENGE?.names||["Thomas","Benjamin"],OTHER=()=>NAMES.find(x=>x!==me()?.name);
@@ -57,10 +58,10 @@ function ik(){const m=me();if(!m)return`<h2>Doe eerst mee bij Vandaag</h2>`;cons
  <form class="tip" id="sd"><label for="sdi"><strong>Startdatum</strong></label><input type="date" id="sdi" required value="${start}"><button class="b g">Opslaan</button></form>${B.link?`<button class="b g" data-a="link">Kopieer uitnodiging</button>`:""}`}
 
 const V=[vandaag,duel,dagen,ik],last=[];
-function draw(){if(!B&&!err)return;const n=dnow();$("dl").textContent=n<1?"Start over":"Dag";$("dn").textContent=n<1?1-n:Math.min(365,n);
- const f=document.activeElement;if(!(f&&f.tagName==="INPUT"&&$("v"+tab).contains(f)&&(tab===3||f.id==="pli"))||last[tab]==null){const h=V[tab]();if(h!==last[tab]){$("v"+tab).innerHTML=h;last[tab]=h}}
+function draw(){if(!B&&!err)return;K?.draw();const n=dnow();$("dl").textContent=n<1?"Start over":"Dag";$("dn").textContent=n<1?1-n:Math.min(365,n);
+ const f=document.activeElement;if(tab!==4&&(!(f&&f.tagName==="INPUT"&&$("v"+tab).contains(f)&&(tab===3||f.id==="pli"))||last[tab]==null)){const h=V[tab]();if(h!==last[tab]){$("v"+tab).innerHTML=h;last[tab]=h}}
  M3?.set(P.map(p=>({name:p.name,n:Math.min(365,tot(p)/3)})),P.findIndex(p=>p.id===B?.uid),n)}
-function go(t){tab=t;[0,1,2,3].forEach(i=>$("v"+i).hidden=i!==t);$("hero").hidden=t!==0;M3?.show(t===0);document.querySelectorAll("#nav button").forEach((b,i)=>b.setAttribute("aria-current",i===t));$("mn").scrollTop=0;say("");last[t]=null;draw()}
+function go(t){tab=t;[0,1,2,3,4].forEach(i=>$("v"+i).hidden=i!==t);K?.open(t===4);$("hero").hidden=t!==0;M3?.show(t===0);document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",+b.dataset.t===t));$("mn").scrollTop=0;say("");last[t]=null;draw()}
 async function doe(f){if(busy)return 0;busy=1;draw();try{await f();return 1}catch(e){say(e.message||"Dat is niet gelukt.");return 0}finally{busy=0;draw()}}
 async function finish(t,a,v){if(t.intro!=null){boem=["Now ur not a beginner no more","Average? Nah, not anymore","No way back. Let's go"][t.intro];if(!await doe(()=>B.save({stage:t.intro+1})))boem="";else pick=null;draw()}
  else{const o=lev(me()).n;if(await doe(()=>B.save({days:{[t.d]:{l:t.l,a:a||null,v:!!v,t:Date.now()}}}))){$("mn").scrollTo({top:0,behavior:still?"auto":"smooth"});M3?.boem();navigator.vibrate?.(60);const k=lev(me());say(k.n>o?`Level ${k.n}! Je bent nu ${k.rang}`:"Lekker, omhoog!")}}}
@@ -83,5 +84,5 @@ $("dlx").onclick=()=>$("dlg").close();$("dlg").onclose=()=>$("dlb").innerHTML=""
 $("zoom").onclick=()=>{const f=!M3?.isFar;M3?.far(f);$("hero").classList.toggle("far",f);$("zoom").textContent=f?"Naar mij":"Hele berg"};
 try{M3=berg($("cv"),$("lab"),still)}catch(e){console.warn("geen 3D",e);$("cv").hidden=true;$("zoom").hidden=true}
 let dd=dnow();setInterval(()=>{if(dnow()!==dd){dd=dnow();gis=0;sel=2;draw()}},2e4);
-(async()=>{const tm=setTimeout(()=>say("Laden duurt lang. Check je internet.",1),1e4);B=await backend();B.sub(s=>{clearTimeout(tm);start=/^\d{4}-\d\d-\d\d$/.test(s.start)?s.start:start;P=[...s.players].sort((a,b)=>(NAMES.indexOf(a.name)+9)%9-(NAMES.indexOf(b.name)+9)%9);err="";if(!ready&&B.login)say("Je bent niet ingelogd, dus dit blijft alleen op dit toestel.");ready=1;draw()},m=>{clearTimeout(tm);err=m;say(m);draw()});draw()})();
+(async()=>{const tm=setTimeout(()=>say("Laden duurt lang. Check je internet.",1),1e4);B=await backend();if(B.chat){K=chat({B,$,esc,av,col,say,ls,me,P:()=>P,go});$("ct").hidden=false;$("nav").classList.add("vijf");if(naarChat)go(4)}B.sub(s=>{clearTimeout(tm);start=/^\d{4}-\d\d-\d\d$/.test(s.start)?s.start:start;P=[...s.players].sort((a,b)=>(NAMES.indexOf(a.name)+9)%9-(NAMES.indexOf(b.name)+9)%9);err="";if(!ready&&B.login)say("Je bent niet ingelogd, dus dit blijft alleen op dit toestel.");ready=1;draw()},m=>{clearTimeout(tm);err=m;say(m);draw()});draw()})();
 if(window.CHALLENGE&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
