@@ -7,7 +7,9 @@ function supa({url,key}){
  url=url.trim().replace(/\/+$/,"");key=key.trim();
  const H={apikey:key,...(key.startsWith("ey")?{Authorization:"Bearer "+key}:{})};
  const rpc=async(f,b)=>{const r=await fetch(`${url}/rest/v1/rpc/${f}`,{method:"POST",headers:{...H,"Content-Type":"application/json"},body:JSON.stringify(b||{})});const t=await r.text(),j=t?JSON.parse(t):null;if(!r.ok)throw Object.assign(new Error(j?.message||"Verbinding mislukt"),{code:j?.code});return j};
- const fn=async b=>{const r=await fetch(`${url}/functions/v1/melding`,{method:"POST",keepalive:true,headers:{...H,"Content-Type":"application/json"},body:JSON.stringify({id:me.id,secret:me.secret,...b})});if(!r.ok)throw new Error("Meldingen staan nog niet klaar.");return r.json()};
+ // De functie kan in Supabase Melding of melding heten; wat werkt onthouden we.
+ let fnaam=null;
+ const fn=async b=>{for(const n of fnaam?[fnaam]:["Melding","melding"]){try{const r=await fetch(`${url}/functions/v1/${n}`,{method:"POST",keepalive:true,headers:{...H,"Content-Type":"application/json"},body:JSON.stringify({id:me.id,secret:me.secret,...b})});if(r.ok){fnaam=n;return await r.json()}}catch{}}throw new Error("Meldingen staan nog niet klaar.")};
  let me=ls.get("me"),cb=()=>{},bad=()=>{};
  // Persoonlijke link: #CODE-naam. Het adres blijft zo staan, zodat de app op het beginscherm ook weet wie je bent.
  const hm=/^#([0-9A-F]{10})(?:-([a-z]+))?$/i.exec(location.hash),inv=hm?.[1].toUpperCase(),NM=window.CHALLENGE.names||[];
