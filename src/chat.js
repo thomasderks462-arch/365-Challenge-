@@ -1,12 +1,12 @@
 // Chat tussen de spelers, met meldingen op de telefoon.
-export function chat({B,$,esc,av,col,say,ls,me,P,go}){
+export function chat({B,$,esc,av,col,say,ls,me,P,go,geladen}){
  let M=[],open=false,key=null,klaar=null,bezig=0,subbed=null,lastH="",lastS="",tm=0,wie="";
  const nav=window.navigator,kan="serviceWorker"in nav&&"PushManager"in window&&"Notification"in window;
  const ios=/iPhone|iPad|iPod/.test(nav.userAgent)||nav.platform==="MacIntel"&&nav.maxTouchPoints>1,app=matchMedia("(display-mode: standalone)").matches||nav.standalone===true;
  const gelezen=()=>ls.get("gelezen")||0,onder=()=>{const m=$("mn");m.scrollTop=m.scrollHeight},bij=()=>{const m=$("mn");return m.scrollHeight-m.scrollTop-m.clientHeight<120};
  const ander=()=>P().find(p=>p.id!==B.uid);
  const lees=()=>{const l=M.at(-1)?.id;if(open&&!document.hidden&&l>gelezen()){ls.set("gelezen",l);nav.clearAppBadge?.().catch(()=>{})}};
- const draw=()=>{if(!me()){$("cl").innerHTML="";$("cf").hidden=true;$("cm").innerHTML=`<p class="m">Kies eerst je naam bij Vandaag.</p>`;lastH=lastS="";return}
+ const draw=()=>{if(!me()){$("cl").innerHTML="";$("cf").hidden=true;$("cm").innerHTML=`<p class="m">${B.uid||!geladen()?"Even laden…":"Kies eerst je naam bij Vandaag."}</p>`;lastH=lastS=null;return}
   lees();const n=M.filter(x=>x.p!==B.uid&&x.id>gelezen()).length;$("cn").hidden=!n;$("cn").textContent=n>9?"9+":n;$("ct").setAttribute("aria-label",n?`Chat, ${n} nieuw`:"Chat");
   $("ck").textContent=ander()?ander().name:"Chat";$("cf").hidden=klaar===false;
   let s="";if(klaar===false)s=`<p class="tip">De chat staat bijna klaar. In Supabase moet nog één stap gedaan worden.</p>`;
