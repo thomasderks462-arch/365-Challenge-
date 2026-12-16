@@ -8,7 +8,7 @@ export function chat({B,$,esc,av,col,say,ls,me,P,go,geladen}){
  const lees=()=>{const l=M.at(-1)?.id;if(open&&!document.hidden&&l>gelezen()){ls.set("gelezen",l);nav.clearAppBadge?.().catch(()=>{})}};
  const draw=()=>{if(!me()){$("cl").innerHTML="";$("cf").hidden=true;$("cm").innerHTML=`<p class="m">${B.uid||!geladen()?"Even laden…":"Kies eerst je naam bij Vandaag."}</p>`;lastH=lastS=null;return}
   lees();const n=M.filter(x=>x.p!==B.uid&&x.id>gelezen()).length;$("cn").hidden=!n;$("cn").textContent=n>9?"9+":n;$("ct").setAttribute("aria-label",n?`Chat, ${n} nieuw`:"Chat");
-  $("ck").textContent=ander()?"Chat met "+ander().name:"Chat";const w=`Jij bent <strong>${esc(me().name)}</strong> <button class="lnk" data-a="wissel">Klopt niet?</button>`;if(w!==lastW)$("cw").innerHTML=lastW=w;$("cf").hidden=klaar===false;
+  $("ck").textContent=ander()?"Chat met "+ander().name:"Chat";const w=`Jij bent <strong>${esc(me().name)}</strong>`;if(w!==lastW)$("cw").innerHTML=lastW=w;$("cf").hidden=klaar===false;
   let s="";if(klaar===false)s=`<p class="tip">De chat staat bijna klaar. In Supabase moet nog één stap gedaan worden.</p>`;
   else if(subbed===false&&kan&&Notification.permission!=="denied"&&key)s=`<div class="tip"><strong>Krijg een melding bij een nieuw bericht</strong><button class="b" data-c="aan">Meldingen aanzetten</button></div>`;
   else if(kan&&Notification.permission==="denied")s=`<p class="tip">Meldingen staan uit. Zet ze aan bij de instellingen van je telefoon, onder Berichtgeving en dan 365.</p>`;
