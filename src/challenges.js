@@ -1,9 +1,12 @@
 // Alle 365 opdrachten. Per regel: tekst | easy,average,hard (eerste keer) | easy,average,hard (tweede keer)
 
-const KR=[["push-ups",1],["squeeze push-ups (handen dicht bij elkaar)",.6],["brede push-ups",.9],["dips op een stoel of bank",.8],["push-ups met voeten op een verhoging",.6],["schouder-taps in plankhouding",1.5],["pike push-ups",.5],["langzame push-ups (3 tellen omlaag)",.6]],
-CO=[["seconden plank",2.4],["bicycle crunches",1.6],["leg raises",.7],["seconden side plank per kant",1],["mountain climbers",2],["russian twists",1.6],["sit-ups",1],["seconden hollow hold",1]],
-BE=[["squats",1.6],["lunges (totaal)",1.2],["seconden wall sit",2.4],["jump squats",.8],["calf raises",2],["split squats per been",.5],["burpees",.6],["glute bridges",1.5]],
-KM=[["hardlopen",1],["fietsen",3],["hardlopen, laatste kilometer zo snel als je kunt",.8],["wandelen met stevige pas",1.2],["hardlopen zonder te stoppen",.9]],
+// Spieren: 0 borst, 1 schouders, 2 biceps, 3 triceps, 4 abs, 5 herstel, 6 kuiten, 7 hamstrings, 8 benen, 9 rug
+const KR=[["push-ups",1,[0,3]],["squeeze push-ups (handen dicht bij elkaar)",.6,[3,0]],["brede push-ups",.9,[0,1]],["dips op een stoel of bank",.8,[3,0]],["push-ups met voeten op een verhoging",.6,[0,1]],["schouder-taps in plankhouding",1.5,[1,4]],["pike push-ups",.5,[1,3]],["langzame push-ups (3 tellen omlaag)",.6,[0,3]]],
+TR=[["pull-ups of chin-ups, in zoveel sets als je wilt",.25,[9,2]],["biceps curls per arm met een dumbbell of volle rugzak",.5,[2]],["rows per arm met een dumbbell of volle rugzak",.6,[9,2]],["supermans van 2 seconden",.7,[9]],["hammer curls per arm met een dumbbell of volle rugzak",.5,[2]],["inverted rows aan een lage stang",.4,[9,2]],["reverse snow angels op je buik",.6,[9,1]]],
+CO=[["seconden plank",2.4,[4]],["bicycle crunches",1.6,[4]],["leg raises",.7,[4]],["seconden side plank per kant",1,[4]],["mountain climbers",2,[4]],["russian twists",1.6,[4]],["sit-ups",1,[4]],["seconden hollow hold",1,[4]]],
+BE=[["squats",1.6,[8]],["lunges (totaal)",1.2,[8,7]],["seconden wall sit",2.4,[8]],["jump squats",.8,[8,6]],["calf raises",2,[6]],["split squats per been",.5,[8,7]],["burpees",.6,[8,0]],["glute bridges",1.5,[7]]],
+KM=[["hardlopen",1,[6,7,8]],["fietsen",3,[8]],["hardlopen, laatste kilometer zo snel als je kunt",.8,[6,7,8]],["wandelen met stevige pas",1.2,[6]],["hardlopen zonder te stoppen",.9,[6,7,8]]],
+MM={50:[0,3,6,7,8],100:[0,3,6,7,8],150:[8,6,7],200:[0,3,8,4],250:[6,7,8],300:[0,3,8,4],365:[0,3]},
 HO=`Lees {} pagina's in een boek|5,10,20|10,20,35
 Blijf {} uur van social media af|3,6,12|6,12,24
 Werk {} minuten gefocust aan school of je bedrijf, telefoon weg|15,30,60|30,60,90
@@ -61,12 +64,14 @@ nl=x=>String(x).replace(".",","),ev=x=>Math.max(2,Math.round(x/2)*2),hf=x=>Math.
 MS={50:["20 push-ups en 2 km hardlopen","35 push-ups en 3,5 km hardlopen","50 push-ups en 5 km hardlopen"],100:["25 push-ups en 2,5 km hardlopen","50 push-ups en 5 km hardlopen","100 push-ups en 10 km hardlopen"],150:["40 squats en 2,5 km hardlopen","75 squats en 5 km hardlopen","150 squats en 8 km hardlopen"],200:["50 herhalingen: push-ups, squats en sit-ups door elkaar","100 herhalingen: push-ups, squats en sit-ups door elkaar","200 herhalingen: push-ups, squats en sit-ups door elkaar, plus 5 km hardlopen"],250:["4 km hardlopen","8 km hardlopen","15 km hardlopen"],300:["25 push-ups, 25 squats en 25 sit-ups","50 push-ups, 50 squats en 50 sit-ups","100 push-ups, 100 squats, 100 sit-ups en 5 km hardlopen"],365:["90 push-ups, verdeeld over de dag","180 push-ups, verdeeld over de dag","365 push-ups verdeeld over de dag, en samen 5 km hardlopen"]},
 SO=["Push","Cardio","Core","Hoofd","Benen","Combo","Herstel en fun"];
 const EK={mensen:"persoon",dingen:"ding",doelen:"doel",klusjes:"klusje",dagen:"dag",minuten:"minuut",danspasjes:"danspasje",potjes:"potje",porties:"portie",verdiepingen:"verdieping",grappen:"grap"};
-function ch(d){if(MS[d])return{k:"Eindbaas",c:5,x:2,t:MS[d]};
+const COM=[KR,TR,BE,CO];
+function ch(d){if(MS[d])return{k:"Eindbaas",c:5,x:2,m:MM[d],t:MS[d]};
  const w=Math.floor((d-1)/7),c=(d-1)%7,g=1+1.3*w/51,F=[.25,.5,1];
  const st=(L,i,b)=>F.map(f=>{const[n,m]=L[i%L.length];return ev(b*m*g*f)+" "+n});
  const km=i=>F.map(f=>{const[n,m]=KM[i%5];return nl(hf((4+w*.13)*m*(f==.25?.35:f==.5?.6:1)))+" km "+n});
  const tp=L=>{const[t,a,b]=L[w%26];return(w<26?a:b).map(n=>{const q=t.replace("{}",nl(n));return n==="1"?q.replace(/\b1 (oprecht )?(\S+)/,(z,o,v)=>"1 "+(o||"")+(EK[v]||v)):q})};
- const co=()=>{const A=[KR,BE,CO][w%3],a=st(A,w+3,20),r=F.map(f=>nl(hf((2.5+w*.07)*(f==.25?.4:f==.5?.6:1))));return a.map((s,i)=>s+" en "+r[i]+" km hardlopen")};
- return{k:SO[c],c,x:1,t:[()=>st(KR,w,40),()=>km(w),()=>st(CO,w,40),()=>tp(HH),()=>st(BE,w,40),co,()=>tp(FF)][c]()}}
+ const co=()=>{const A=COM[w%4],a=st(A,w+3,20),r=F.map(f=>nl(hf((2.5+w*.07)*(f==.25?.4:f==.5?.6:1))));return a.map((s,i)=>s+" en "+r[i]+" km hardlopen")};
+ const trek=w%2,UP=trek?TR:KR,ui=trek?(w-1)/2:w/2,bij=(L,i)=>L[i%L.length][2];
+ return{k:c===0&&trek?"Pull":SO[c],c,x:1,m:[bij(UP,ui),bij(KM,w),bij(CO,w),[],bij(BE,w),[...new Set([...bij(COM[w%4],w+3),6,7,8])],[5]][c],t:[()=>st(UP,ui,40),()=>km(w),()=>st(CO,w,40),()=>tp(HH),()=>st(BE,w,40),co,()=>tp(FF)][c]()}}
 
 export {ch,MS,SO};
