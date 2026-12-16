@@ -55,7 +55,7 @@ function ik(){const m=me();if(!m)return`<h2>Doe eerst mee bij Vandaag</h2>`;cons
  <div class="tip"><h3>Je stats</h3><svg viewBox="0 0 300 240" role="img" aria-label="Stats per onderdeel">${[1,.66,.33].map(f=>`<polygon points="${poly(f)}" fill="${f===1?"#0b1c22":"none"}" stroke="#2b5460" stroke-width="1.500"/>`).join("")}<polygon points="${poly(k=>Math.max(.04,mxs[k]?sc[k]/mxs[k]:0))}" fill="var(--p${i%4})" fill-opacity=".55" stroke="var(--p${i%4})" stroke-width="3" stroke-linejoin="round"/>${NM.map((x,k)=>{const[a,b]=pt(k,1.2).split(",");return`<text x="${a}" y="${+b+5}" fill="#f3fbfa" font-size="14" font-weight="700" text-anchor="${k===0||k===3?"middle":k<3?"start":"end"}">${x}</text>`}).join("")}</svg></div>
  <div><h3 style="margin-bottom:14px">Medailles</h3><div class="bad">${BD.map(b=>`<div class="${b[2]?"":"n"}"><i>${b[0]}</i>${b[1]}</div>`).join("")}</div></div>
  <div class="tip"><h3>Spelregels</h3><p>Easy is 1 punt, average 2 en hard 3. Eindbazen tellen dubbel. Met 3 punten klim je een hele trede.</p><p>Je kunt alleen vandaag en gisteren afvinken.</p><p>Verdeel grote aantallen over de dag. Heb je pijn of ben je ziek, kies dan easy of sla over.</p></div>
- <form class="tip" id="sd"><label for="sdi"><strong>Startdatum</strong></label><input type="date" id="sdi" required value="${start}"><button class="b g">Opslaan</button></form>${B.link?`<button class="b g" data-a="link">Kopieer uitnodiging</button>`:""}`}
+ ${B.room?`<div class="tip"><strong>Deze telefoon is van ${esc(m.name)}</strong><button class="b g" data-a="wissel">Ik ben ${esc(OTHER())}</button></div>`:""}<form class="tip" id="sd"><label for="sdi"><strong>Startdatum</strong></label><input type="date" id="sdi" required value="${start}"><button class="b g">Opslaan</button></form>${B.link?`<button class="b g" data-a="link">Kopieer uitnodiging</button>`:""}`}
 
 const V=[vandaag,duel,dagen,ik],last=[];
 function draw(){if(!B&&!err)return;K?.draw();const n=dnow();$("dl").textContent=n<1?"Start over":"Dag";$("dn").textContent=n<1?1-n:Math.min(365,n);
@@ -76,6 +76,8 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button");i
   case"ok":boem="";draw();break;case"back":pick=null;draw();break;case"gis":gis=gis?0:1;draw();break;
   case"chat":finish(tgt());break;case"undo":{const d=day();doe(()=>B.save({days:{[d]:{l:0,a:null}}}));break}
   case"up":target=tgt();$("file").accept=B.accept.join();$("file").value="";$("file").click();break;
+  case"wissel":{const n=OTHER();$("dlt").textContent=`Ben jij ${n}?`;$("dlb").innerHTML=`<p>Deze telefoon staat nu op ${esc(me().name)}. Als je wisselt, vink je af en chat je voortaan als ${esc(n)}.</p><button class="b" data-a="wisselja">Ja, ik ben ${esc(n)}</button>`;$("dlg").showModal();break}
+  case"wisselja":{const n=OTHER();if(await doe(()=>B.join(n,B.room))){$("dlg").close();boem="";pick=null;gis=0;last.length=0;draw();say(`Vanaf nu ben jij ${n}.`)}break}
   case"link":try{await navigator.clipboard.writeText(B.link);say(`Link gekopieerd. Stuur hem naar ${OTHER()}.`)}catch{say(B.link,1)}}});
 $("file").onchange=async()=>{const f=$("file").files[0];if(!f||!target)return;if(!B.accept.includes(f.type))return say("Dit bestandstype kan hier niet. Upload een foto, of stuur het filmpje in jullie chat.");if(f.size>B.max*1048576)return say(`Dit bestand is groter dan ${B.max} MB. Maak het korter of stuur het in jullie chat.`);
  let id;say("Uploaden…",1);if(await doe(async()=>{id=await B.upload(f)})){say("");finish(target,id,f.type.startsWith("video"))}};

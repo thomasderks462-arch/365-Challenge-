@@ -16,7 +16,7 @@ function supa({url,key}){
  let auto=me?null:NM.find(n=>n.toLowerCase()===hm?.[2]?.toLowerCase());
  const url4=n=>location.origin+location.pathname+"#"+me.room+"-"+n.toLowerCase(),mark=()=>{if(me?.name)history.replaceState(null,"",url4(me.name))};mark();
  const pull=async()=>{const room=me?.room||inv;if(!room)return cb({start:"2027-01-01",players:[]});try{const d=await rpc("get_room",{p_room:room});d?cb(d):bad("Deze challenge bestaat niet meer.")}catch{bad("Geen verbinding. Je ziet de laatste stand.")}};
- return{kind:"supabase",accept:[...IMG,"video/quicktime"],max:50,invite:inv,get uid(){return me?.id},get link(){const n=NM.find(x=>x!==me?.name);return me&&n&&url4(n)},
+ return{kind:"supabase",accept:[...IMG,"video/quicktime"],max:50,invite:inv,get uid(){return me?.id},get room(){return me?.room},get link(){const n=NM.find(x=>x!==me?.name);return me&&n&&url4(n)},
   sub(f,e){cb=f;bad=e;if(auto&&inv)this.join(auto,inv).catch(()=>{auto=null;pull()});else pull();setInterval(()=>document.hidden||pull(),2e4);document.addEventListener("visibilitychange",()=>document.hidden||pull())},
   async join(name,code){const room=code||await rpc("make_room");const r=await rpc("join_room",{p_room:room,p_name:name});me={...r,room,name};ls.set("me",me);mark();await pull()},
   async save(o){await rpc("save_me",{p_id:me.id,p_secret:me.secret,p_stage:o.stage??null,p_days:o.days??null});await pull()},

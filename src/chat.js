@@ -1,6 +1,6 @@
 // Chat tussen de spelers, met meldingen op de telefoon.
 export function chat({B,$,esc,av,col,say,ls,me,P,go,geladen}){
- let M=[],open=false,key=null,klaar=null,bezig=0,subbed=null,lastH="",lastS="",tm=0,wie="";
+ let M=[],open=false,key=null,klaar=null,bezig=0,subbed=null,lastH="",lastS="",lastW="",tm=0,wie="";
  const nav=window.navigator,kan="serviceWorker"in nav&&"PushManager"in window&&"Notification"in window;
  const ios=/iPhone|iPad|iPod/.test(nav.userAgent)||nav.platform==="MacIntel"&&nav.maxTouchPoints>1,app=matchMedia("(display-mode: standalone)").matches||nav.standalone===true;
  const gelezen=()=>ls.get("gelezen")||0,onder=()=>{const m=$("mn");m.scrollTop=m.scrollHeight},bij=()=>{const m=$("mn");return m.scrollHeight-m.scrollTop-m.clientHeight<120};
@@ -8,7 +8,7 @@ export function chat({B,$,esc,av,col,say,ls,me,P,go,geladen}){
  const lees=()=>{const l=M.at(-1)?.id;if(open&&!document.hidden&&l>gelezen()){ls.set("gelezen",l);nav.clearAppBadge?.().catch(()=>{})}};
  const draw=()=>{if(!me()){$("cl").innerHTML="";$("cf").hidden=true;$("cm").innerHTML=`<p class="m">${B.uid||!geladen()?"Even laden…":"Kies eerst je naam bij Vandaag."}</p>`;lastH=lastS=null;return}
   lees();const n=M.filter(x=>x.p!==B.uid&&x.id>gelezen()).length;$("cn").hidden=!n;$("cn").textContent=n>9?"9+":n;$("ct").setAttribute("aria-label",n?`Chat, ${n} nieuw`:"Chat");
-  $("ck").textContent=ander()?ander().name:"Chat";$("cf").hidden=klaar===false;
+  $("ck").textContent=ander()?"Chat met "+ander().name:"Chat";const w=`Jij bent <strong>${esc(me().name)}</strong> <button class="lnk" data-a="wissel">Klopt niet?</button>`;if(w!==lastW)$("cw").innerHTML=lastW=w;$("cf").hidden=klaar===false;
   let s="";if(klaar===false)s=`<p class="tip">De chat staat bijna klaar. In Supabase moet nog één stap gedaan worden.</p>`;
   else if(subbed===false&&kan&&Notification.permission!=="denied"&&key)s=`<div class="tip"><strong>Krijg een melding bij een nieuw bericht</strong><button class="b" data-c="aan">Meldingen aanzetten</button></div>`;
   else if(kan&&Notification.permission==="denied")s=`<p class="tip">Meldingen staan uit. Zet ze aan bij de instellingen van je telefoon, onder Berichtgeving en dan 365.</p>`;
@@ -16,7 +16,7 @@ export function chat({B,$,esc,av,col,say,ls,me,P,go,geladen}){
   if(s!==lastS)$("cm").innerHTML=lastS=s;
   let dg="";const h=klaar===false?"":M.length?M.map(x=>{const d=new Date(x.t*1000),g=d.toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"}),i=P().findIndex(p=>p.id===x.p),k=g!==dg?`<p class="dg">${g}</p>`:"";dg=g;return k+`<div class="ms ${x.p===B.uid?"ik":""}" style="${col(Math.max(0,i))}">${esc(x.b)}<small>${d.toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})}</small></div>`}).join(""):klaar?`<p class="dg">Nog geen berichten. Daag ${esc(ander()?.name||"je vriend")} uit!</p>`:`<p class="dg">Even laden…</p>`;
   if(h!==lastH){const o=bij();$("cl").innerHTML=lastH=h;if(open&&o)onder()}};
- const pull=async()=>{clearTimeout(tm);if(me()&&!bezig){if(wie!==B.uid){wie=B.uid;M=[];klaar=null}bezig=1;try{const n=await B.msgs(M.at(-1)?.id||0),h=new Set(M.map(x=>x.id));klaar=true;M=[...M,...n.filter(x=>!h.has(x.id))].slice(-400);if(subbed===null)check()}catch(e){if(e.code==="PGRST202")klaar=false}bezig=0;draw()}
+ const pull=async()=>{clearTimeout(tm);if(me()&&!bezig){if(wie!==B.uid){wie=B.uid;M=[];klaar=null;subbed=null;lastH=null}bezig=1;try{const n=await B.msgs(M.at(-1)?.id||0),h=new Set(M.map(x=>x.id));klaar=true;M=[...M,...n.filter(x=>!h.has(x.id))].slice(-400);if(subbed===null)check()}catch(e){if(e.code==="PGRST202")klaar=false}bezig=0;draw()}
   tm=setTimeout(pull,document.hidden?6e4:open?3500:15e3)};
  const check=async()=>{subbed=false;try{key=await B.pushKey();if(kan){const r=await nav.serviceWorker.ready,s=await r.pushManager.getSubscription();if(s&&Notification.permission==="granted"){await B.saveSub(s);subbed=true}}}catch{key=null;setTimeout(()=>subbed=null,6e4)}draw()};
  const b64=s=>Uint8Array.from(atob((s+"===".slice((s.length+3)%4)).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
