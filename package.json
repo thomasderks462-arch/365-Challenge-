@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "esbuild src/main.js --bundle --minify --target=es2021 --outfile=app.js"
+    "build": "node build.mjs"
   },
   "keywords": [],
   "author": "",

@@ -3,7 +3,7 @@ const C="c365";
 self.addEventListener("install",()=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(clients.claim()));
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
- e.respondWith(fetch(r).then(x=>{if(x.ok){const k=x.clone();caches.open(C).then(c=>c.put(r,k))}return x}).catch(()=>caches.match(r,{ignoreSearch:true})))});
+ e.respondWith(fetch(r.url,{cache:"no-cache",credentials:"same-origin"}).then(x=>{if(x.ok){const k=x.clone();caches.open(C).then(c=>c.put(r,k))}return x}).catch(()=>caches.match(r,{ignoreSearch:true})))});
 // Meldingen van de chat
 self.addEventListener("push",e=>{let d={};try{d=e.data.json()}catch{}
  e.waitUntil(Promise.all([self.registration.showNotification(d.title||"365 challenge",{body:d.body||"Je hebt een nieuw bericht",icon:"icons/192.png",badge:"icons/192.png",tag:"chat-"+(d.id||0)}),
