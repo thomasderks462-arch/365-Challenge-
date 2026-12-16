@@ -1,4 +1,4 @@
-import{ch,MS,SO}from"./challenges.js";import{backend,ls}from"./backend.js";import{berg}from"./scene.js";import{chat}from"./chat.js";import{loop,PLAN,stand}from"./run.js";
+import{ch,MS,SO}from"./challenges.js";import{backend,ls}from"./backend.js";import{berg}from"./scene.js";import{chat}from"./chat.js";import{loop,PLAN,stand}from"./run.js";import{intro}from"./intro.js";
 let rw=null;const runop=r=>doe(()=>B.save({days:{run:r}}));
 const naarChat=location.hash==="#chat";let K=null;
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),LN=["Easy","Average","Hard"],still=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -94,10 +94,11 @@ $("mn").addEventListener("scroll",()=>$("app").classList.toggle("laag",$("mn").s
 $("dlx").onclick=()=>$("dlg").close();$("dlg").onclose=()=>$("dlb").innerHTML="";
 $("zoom").onclick=()=>{const f=!M3?.isFar;M3?.far(f);$("hero").classList.toggle("far",f);$("zoom").textContent=f?"Naar mij":"Hele berg"};
 try{M3=berg($("cv"),$("lab"),still)}catch(e){console.warn("geen 3D",e);$("cv").hidden=true;$("zoom").hidden=true}
+{const el=$("intro");if(el){M3?.show(false);const i=intro(el,still,()=>M3?.show(tab===0));window.__intro=i}}
 let dd=dnow();setInterval(()=>{if(dnow()!==dd){dd=dnow();gis=0;sel=2;draw()}},2e4);
 (async()=>{const tm=setTimeout(()=>say("Laden duurt lang. Check je internet.",1),1e4);B=await backend();if(B.chat){K=chat({B,$,esc,av,col,say,ls,me,P:()=>P,go,geladen:()=>ready});$("ct").hidden=false;$("nav").classList.add("vijf");if(naarChat)go(4)}B.sub(s=>{clearTimeout(tm);start=/^\d{4}-\d\d-\d\d$/.test(s.start)?s.start:start;P=[...s.players].sort((a,b)=>(NAMES.indexOf(a.name)+9)%9-(NAMES.indexOf(b.name)+9)%9);err="";if(!ready&&B.login)say("Je bent niet ingelogd, dus dit blijft alleen op dit toestel.");ready=1;draw()},m=>{clearTimeout(tm);err=m;say(m);draw()});draw()})();
 // Nieuwe versie online? Dan ververst de app zichzelf, maar niet terwijl je typt, uploadt of een filmpje kijkt.
 const nieuw=async()=>{if(!window.CHALLENGE||document.hidden)return;try{const r=await fetch("versie.txt",{cache:"no-store"}),v=r.ok&&(await r.text()).trim();
  if(/^\d+$/.test(v||"")&&+v>+VERSIE&&sessionStorage.getItem("v")!==v&&!busy&&!boem&&!$("ci").value&&!$("dlg").open&&![...document.querySelectorAll("video")].some(x=>!x.paused)){sessionStorage.setItem("v",v);location.reload()}}catch{}};
-document.addEventListener("visibilitychange",nieuw);setInterval(nieuw,12e4);setTimeout(nieuw,1500);
+document.addEventListener("visibilitychange",nieuw);setInterval(nieuw,12e4);setTimeout(nieuw,4200);
 if(window.CHALLENGE&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});

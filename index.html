@@ -27,7 +27,15 @@ html{background:#081519}body{background:#081519;position:fixed;inset:0;height:10
 #sb{flex:none;height:env(safe-area-inset-top,0px);background:var(--bg)}
 #app.berg #sb{position:absolute;inset:0 0 auto;z-index:4;opacity:0;pointer-events:none}#app.berg.laag #sb{opacity:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><div id="app" class="berg"><div id="sb"></div><main id="mn">
+</style></head><body><style>
+#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 42%,#1d5a68,#0b1c22 70%);display:grid;place-content:center;justify-items:center;gap:6px;padding-bottom:6vh;animation:nood 0s 9s forwards}@keyframes nood{to{visibility:hidden}}
+#intro canvas{width:min(100vw,54vh,520px);aspect-ratio:1;display:block}#intro.plat canvas{display:none}#intro img{display:none;width:190px;border-radius:44px;margin-bottom:24px}#intro.plat img{display:block}
+#intro p{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:clamp(44px,14vw,72px);line-height:.95;text-align:center;color:#fff;text-shadow:0 3px 0 #b8321a,0 6px 0 #7c1f0e;opacity:0}#intro p span{display:block;color:#ffd21f}
+#intro.tekst p{opacity:1;animation:klap .45s cubic-bezier(.2,1.7,.4,1)}@keyframes klap{from{opacity:0;transform:scale(2.6)}}
+#intro.weg{opacity:0;transform:scale(1.5);pointer-events:none;transition:opacity .42s,transform .45s}
+</style><div id="intro" aria-hidden="true"><canvas></canvas><img src="icons/192.png" alt=""><p>Locked in<span>maatje</span></p></div>
+<script>/* niet opnieuw bij zelf verversen of als je een melding opent */try{if(sessionStorage.getItem("intro")||location.hash==="#chat")document.getElementById("intro").remove();sessionStorage.setItem("intro","1")}catch(e){}</script>
+<div id="app" class="berg"><div id="sb"></div><main id="mn">
 <style>
 #hero{position:relative;height:clamp(300px,47vh,470px);background:linear-gradient(#0b4f63,#3b8d95 45%,#ff8a65 78%,#2c7d5a 79%);overflow:hidden}
 #hero.far{height:min(72vh,640px)}
