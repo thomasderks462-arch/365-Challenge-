@@ -69,3 +69,9 @@ on conflict (id) do nothing;
 drop policy if exists "bewijs uploaden" on storage.objects;
 create policy "bewijs uploaden" on storage.objects for insert to anon
   with check (bucket_id = 'bewijs' and public.room_exists((storage.foldername(name))[1]));
+
+-- De app mag alleen deze functies gebruiken, niet de tabellen zelf.
+revoke all on rooms, players from anon, authenticated;
+grant usage on schema public to anon;
+grant execute on function make_room(), join_room(text, text), get_room(text), save_me(uuid, uuid, int, jsonb), set_start(uuid, uuid, date), room_exists(text) to anon;
+notify pgrst, 'reload schema';
