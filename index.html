@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>365 challenge</title>
+<meta name="claude:search" content="Een challenge-app voor vrienden in 3D. Samen beklim je een berg van 365 treden: elke dag draai je een geheime opdracht om en kies je easy, average of hard. Met punten, levels, streaks, weekduel en bewijs met foto of filmpje. Ook wel: habit tracker, fitnessgame, levelsysteem.">
+<meta name="theme-color" content="#0b1c22"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="365">
+<!--PWA--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/180.png"><link rel="icon" href="icons/192.png"><!--/PWA-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1c22;--c1:#132d35;--c2:#1c3d47;--ink:#f3fbfa;--mut:#a3bfc3;--hot:#ff5a36;--hotd:#b8321a;--p0:#ffd21f;--p1:#49b6ff;--p2:#ff7ac0;--p3:#b6f04a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,p{margin:0}h1,h2,h3,.big{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1;text-wrap:balance}h2{font-size:34px}h3{font-size:23px}
+.m{color:var(--mut)}.r{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input{font:inherit;min-height:48px}
+/* knoppen met dikte, ze zakken in als je drukt */
+button{border:0;cursor:pointer;color:inherit;background:none}
+.b{background:var(--hot);color:#1c0600;font-weight:700;border-radius:14px;padding:10px 20px 11px;box-shadow:0 5px 0 var(--hotd);transition:transform .08s,box-shadow .08s}
+.b.g{background:var(--c2);color:var(--ink);box-shadow:0 5px 0 #0a171c}.b:active,.b[aria-pressed=true]{transform:translateY(4px);box-shadow:0 1px 0 var(--hotd)}.b.g:active{box-shadow:0 1px 0 #0a171c}.b:disabled{opacity:.5}
+input{width:100%;border:2px solid var(--c2);border-radius:14px;background:#081519;color:var(--ink);padding:8px 14px;font-size:17px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#app{height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;position:relative;background:var(--bg)}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div id="app"><main id="mn">
+<style>
+#hero{position:relative;height:clamp(300px,47vh,470px);background:linear-gradient(#0b4f63,#3b8d95 45%,#ff8a65 78%,#2c7d5a 79%);overflow:hidden}
+#hero.far{height:min(72vh,640px)}
+#cv{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#lab{position:absolute;inset:0;pointer-events:none;overflow:hidden}#lab span{position:absolute;left:0;top:0;background:var(--c);color:#14120a;font-weight:700;font-size:14px;padding:2px 9px;border-radius:8px;white-space:nowrap;max-width:130px;overflow:hidden;text-overflow:ellipsis}
+.top{position:absolute;inset:0 0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 0;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:0 2px 8px #04202a99}
+.top .big{font-size:64px;line-height:.85}.top p{font-weight:700}.top button{pointer-events:auto;background:#0b1c22d9;border-radius:12px;padding:6px 14px;font-weight:700;text-shadow:none;min-height:44px}
+</style>
+<div id="hero"><canvas id="cv" aria-label="3D-berg met de spelers op hun trede"></canvas><div id="lab"></div><div class="top"><div><p id="dl">Dag</p><div class="big" id="dn">1</div></div><button id="zoom">Hele berg</button></div></div>
+<style>
+.pg{padding:20px 16px 34px;display:grid;gap:18px}
+.pg>*{min-width:0}
+.lvl{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center}.hex{width:58px;height:64px;display:grid;place-items:center;background:linear-gradient(160deg,#ffe36b,#f5a300);color:#2a1a00;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font:800 30px "Barlow Condensed",sans-serif}
+.bar{height:14px;border-radius:9px;background:#071216;overflow:hidden;margin-top:6px;box-shadow:inset 0 2px 3px #0008}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(#ffe36b,#f5a300);transition:width .6s}
+/* de geheime kaart */
+.flip{perspective:1100px}.kaart{position:relative;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,1.3,.5,1);min-height:250px;display:grid}
+.kaart>*{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px}.kaart.om{transform:rotateY(180deg)}.kaart.klaar{transition:none}
+.ach{background:linear-gradient(150deg,#ff7d4d,#e23f1d);box-shadow:0 8px 0 #9a2810;display:grid;place-content:center;justify-items:center;gap:12px;width:100%;color:#1c0600;font-weight:700;font-size:17px}.ach .big{font-size:104px;line-height:.8;color:#fff;text-shadow:0 3px 0 #b5351a,0 6px 0 #9a2810}
+.voor{transform:rotateY(180deg);background:var(--c1);box-shadow:0 8px 0 #08161b;padding:18px;display:grid;gap:14px;align-content:start}
+.voor h2{font-size:clamp(30px,8.4vw,42px)}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lv button{border-radius:14px;padding:9px 4px 10px;background:var(--c2);box-shadow:0 5px 0 #0a171c;font-weight:700;line-height:1.25;transition:transform .08s}.lv small{display:block;font-weight:600;font-size:14px;opacity:.85}.lv button[aria-pressed=true]{background:var(--p0);color:#241a00;transform:translateY(4px);box-shadow:0 1px 0 #a88600}.lv button:disabled{opacity:.4}.lv button:disabled b{text-decoration:line-through}
+.act{display:grid;gap:13px}
+.wie{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wie button{background:var(--c1);border-radius:22px;padding:24px 10px 20px;display:grid;justify-items:center;gap:10px;box-shadow:0 7px 0 #08161b,inset 0 0 0 3px var(--c);transition:transform .08s}.wie button:active{transform:translateY(5px)}.wie button:disabled{opacity:.45}.wie .av{width:72px;height:72px;border-radius:22px;font-size:42px}.wie .big{font-size:30px}.wie small{font-size:14px;font-weight:600;color:var(--mut)}
+.boem{font-size:clamp(50px,15vw,78px);color:var(--p0);animation:in .5s cubic-bezier(.2,1.8,.4,1)}@keyframes in{from{transform:scale(.4) rotate(-6deg)}}
+.vs{display:grid;gap:10px}.pl{background:var(--c1);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:40px 1fr auto;gap:4px 12px;align-items:center}.av{width:40px;height:40px;border-radius:13px;background:radial-gradient(circle at 35% 25%,#fff9,transparent 45%),var(--c);color:#171204;display:grid;place-items:center;font:800 22px "Barlow Condensed",sans-serif;box-shadow:0 3px 0 #0006}.pl strong{overflow-wrap:anywhere}
+.pl img,.pl video{grid-column:1/-1;width:100%;max-height:420px;object-fit:contain;border-radius:12px;background:#050d10;margin-top:8px}
+#msg{position:absolute;left:16px;right:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));background:#fff;color:#10252c;font-weight:700;border-radius:14px;padding:12px 16px;box-shadow:0 8px 24px #0009;z-index:5}#msg:empty{display:none}
+.tip{background:var(--c1);border-radius:16px;padding:14px;display:grid;gap:12px}
+</style>
+<div class="pg" id="v0"></div>
+<style>
+.pod{height:270px;display:flex;justify-content:center;align-items:flex-end;gap:34px;perspective:900px;background:linear-gradient(#0b4f63,#1b6a72);border-radius:22px;padding-bottom:22px;overflow:hidden}
+.zu{width:92px;position:relative;transform-style:preserve-3d;transform:rotateX(-12deg) rotateY(-24deg);transition:height .6s}.zu i{position:absolute;inset:0;background:var(--c);display:grid;align-content:end;justify-items:center;padding-bottom:8px;font:800 40px/1 "Barlow Condensed",sans-serif;font-style:normal;color:#171204;transform:translateZ(46px)}.zu i:nth-child(2){transform:rotateY(90deg) translateZ(46px);filter:brightness(.62)}.zu i:nth-child(3){height:92px;bottom:auto;transform:rotateX(90deg) translateZ(46px);filter:brightness(1.18)}
+.zu b{position:absolute;bottom:calc(100% + 34px);left:-20px;right:-20px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rij{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 0;border-top:1px solid var(--c2)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.cal button{aspect-ratio:1;min-height:0;border-radius:11px;background:var(--c2);box-shadow:0 4px 0 #08161b;font:700 20px "Barlow Condensed",sans-serif;padding:0;display:grid;place-content:center;justify-items:center;gap:3px}.cal button:disabled{background:#0f242b;color:#5d7c82;box-shadow:none;cursor:default}.cal .nu{background:var(--hot);color:#1c0600;box-shadow:0 4px 0 var(--hotd)}.cal u{display:flex;gap:3px;height:8px}.cal u i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #0007}
+.cal svg{width:15px;height:15px}
+.kn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.kn>div{background:var(--c1);border-radius:16px;padding:12px;font-size:14px;color:var(--mut)}.kn .big{font-size:38px;color:var(--ink)}
+.bad{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 8px;text-align:center;font-size:14px;font-weight:600;line-height:1.2}.bad i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 8px;border-radius:50%;font:800 25px "Barlow Condensed",sans-serif;background:radial-gradient(circle at 34% 26%,#fff6c8,#ffc928 42%,#c98700);color:#3a2500;box-shadow:0 4px 0 #8a5c00}.bad .n{color:#83a2a8}.bad .n i{background:#17343c;color:#557a82;box-shadow:0 4px 0 #08161b}
+dialog{border:0;border-radius:22px;background:var(--c1);color:var(--ink);padding:22px;width:min(480px,calc(100vw - 32px));max-height:80vh;overflow:auto}dialog::backdrop{background:#02090ccc}#dlb{display:grid;gap:12px;margin:14px 0 20px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:#081519;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--c2)}nav button{display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:700;color:#8fadb2;padding:6px 0;border-radius:12px}nav svg{width:26px;height:26px;fill:currentColor}nav [aria-current=true]{color:var(--p0)}
+</style>
+<div class="pg" id="v1" hidden></div><div class="pg" id="v2" hidden></div><div class="pg" id="v3" hidden></div>
+<input type="file" id="file" hidden></main>
+<p id="msg" role="status"></p>
+<nav id="nav"><button data-t="0" aria-current="true"><svg viewBox="0 0 24 24"><path d="M2 20 9.5 6l4 7 2-3L22 20z"/></svg>Vandaag</button><button data-t="1"><svg viewBox="0 0 24 24"><path d="M3 21V11h5v10zm6.500 0V4h5v17zM16 21v-7h5v7z"/></svg>Duel</button><button data-t="2"><svg viewBox="0 0 24 24"><path d="M3 4h5v5H3zm6.500 0h5v5h-5zM16 4h5v5h-5zM3 10.500h5v5H3zm6.500 0h5v5h-5zm6.500 0h5v5h-5zM3 17h5v4H3zm6.500 0h5v4h-5z"/></svg>Dagen</button><button data-t="3"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>Ik</button></nav>
+<dialog id="dlg"><h2 id="dlt"></h2><div id="dlb"></div><button class="b g" id="dlx">Sluiten</button></dialog></div>
+<!--CFG--><script src="config.js"></script><!--/CFG-->
+<script src="app.js"></script></body></html>
