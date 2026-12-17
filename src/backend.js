@@ -10,12 +10,13 @@ function supa({url,key}){
  // De functie kan in Supabase Melding of melding heten; wat werkt onthouden we.
  let fnaam=null;
  const fn=async b=>{for(const n of fnaam?[fnaam]:["Melding","melding"]){try{const r=await fetch(`${url}/functions/v1/${n}`,{method:"POST",keepalive:true,headers:{...H,"Content-Type":"application/json"},body:JSON.stringify({id:me.id,secret:me.secret,...b})});if(r.ok){fnaam=n;return await r.json()}}catch{}}throw new Error("Meldingen staan nog niet klaar.")};
+ let v2=false,fv=0;
  let me=ls.get("me"),cb=()=>{},bad=()=>{};
  // Persoonlijke link: #CODE-naam. Het adres blijft zo staan, zodat de app op het beginscherm ook weet wie je bent.
  const hm=/^#([0-9A-F]{10})(?:-([a-z]+))?$/i.exec(location.hash),inv=hm?.[1].toUpperCase(),NM=window.CHALLENGE.names||[];
  let auto=me?null:NM.find(n=>n.toLowerCase()===hm?.[2]?.toLowerCase());
  const url4=n=>location.origin+location.pathname+"#"+me.room+"-"+n.toLowerCase(),mark=()=>{if(me?.name)history.replaceState(null,"",url4(me.name))};mark();
- const pull=async()=>{const room=me?.room||inv;if(!room)return cb({start:"2027-01-01",players:[]});try{const d=await rpc("get_room",{p_room:room});d?cb(d):bad("Deze challenge bestaat niet meer.")}catch{bad("Geen verbinding. Je ziet de laatste stand.")}};
+ const pull=async()=>{const room=me?.room||inv;if(!room)return cb({start:"2027-01-01",players:[]});try{const d=await rpc("get_room",{p_room:room});if(d)v2=d.v>=2;d?cb(d):bad("Deze challenge bestaat niet meer.")}catch{bad("Geen verbinding. Je ziet de laatste stand.")}};
  return{kind:"supabase",accept:[...IMG,"video/quicktime"],max:50,invite:inv,get uid(){return me?.id},get room(){return me?.room},get link(){const n=NM.find(x=>x!==me?.name);return me&&n&&url4(n)},
   sub(f,e){cb=f;bad=e;if(auto&&inv)this.join(auto,inv).catch(()=>{auto=null;pull()});else pull();setInterval(()=>document.hidden||pull(),2e4);document.addEventListener("visibilitychange",()=>document.hidden||pull())},
   async join(name,code){const room=code||await rpc("make_room");const r=await rpc("join_room",{p_room:room,p_name:name});me={...r,room,name};ls.set("me",me);mark();await pull()},
@@ -24,7 +25,13 @@ function supa({url,key}){
   chat:true,
   msgs:a=>rpc("get_msgs",{p_id:me.id,p_secret:me.secret,p_after:a}),
   async send(t){const n=await rpc("send_msg",{p_id:me.id,p_secret:me.secret,p_body:t});fn({msg:n}).catch(()=>{});return n},
-  pushKey:async()=>(await fn({doe:"sleutel"})).key,
+  async sendFoto(f,t){const p=await this.upload(f),n=await rpc("send_foto",{p_id:me.id,p_secret:me.secret,p_img:p,p_body:t});fn({msg:n}).catch(()=>{});return n},
+  get v2(){return v2},get fv(){return fv},ververs:()=>pull(),
+  klaar(d){if(v2)fn({doe:"klaar",dag:d}).catch(()=>{})},
+  test:async()=>(await fn({doe:"test"})).sent,
+  tijd:t=>rpc("tijd",{p_id:me.id,p_secret:me.secret,p_tijd:t??null}),
+  async react(o,d,e){await rpc("react",{p_id:me.id,p_secret:me.secret,p_voor:o,p_dag:d,p_e:e});await pull()},
+  pushKey:async()=>{const r=await fn({doe:"sleutel"});fv=r.v||1;return r.key},
   saveSub(s){const j=s.toJSON();return rpc("save_sub",{p_id:me.id,p_secret:me.secret,p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth})},
   dropSub:s=>rpc("drop_sub",{p_id:me.id,p_secret:me.secret,p_endpoint:s.endpoint}),
   async setStart(d){await rpc("set_start",{p_id:me.id,p_secret:me.secret,p_start:d});await pull()},

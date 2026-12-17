@@ -16,6 +16,10 @@ Samen met een vriend een berg van 365 treden beklimmen. Elke dag gaat er één g
 2. Maak in Supabase bij **Edge Functions** een functie met de naam `melding`, plak de code uit `supabase/functions/melding/index.ts` en klik op **Deploy**. Zet daarna bij de functie **Verify JWT** uit.
 3. Open de app vanaf je beginscherm, ga naar **Chat** en tik op **Meldingen aanzetten**. Op een iPhone kan dat vanaf iOS 16.4.
 
+4. Plak daarna ook `update-2.sql` in de **SQL Editor** en klik op **Run**. Die voegt de herinnering, de melding als de ander klaar is, foto's in de chat en reacties toe. Zet ook de nieuwste `index.ts` in de functie `Melding`.
+
+Voortgangsfoto's staan alleen op je eigen telefoon en worden nergens naartoe gestuurd.
+
 Zolang `config.js` leeg is, werkt de app als proef op één toestel.
 
 ## Goed om te weten
