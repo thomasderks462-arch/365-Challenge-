@@ -61,17 +61,18 @@ Jongleer {} worpen achter elkaar|4,10,25|8,20,40
 Doe {} dingen vandaag met je verkeerde hand|1,3,5|2,4,7`,
 PA=s=>s.split("\n").map(l=>{const[t,a,b]=l.split("|");return[t,a.split(","),b.split(",")]}),HH=PA(HO),FF=PA(FU),
 nl=x=>String(x).replace(".",","),ev=x=>Math.max(2,Math.round(x/2)*2),hf=x=>Math.max(.5,Math.round(x*2)/2),
-MS={50:["20 push-ups en 2 km hardlopen","35 push-ups en 3,5 km hardlopen","50 push-ups en 5 km hardlopen"],100:["25 push-ups en 2,5 km hardlopen","50 push-ups en 5 km hardlopen","100 push-ups en 10 km hardlopen"],150:["40 squats en 2,5 km hardlopen","75 squats en 5 km hardlopen","150 squats en 8 km hardlopen"],200:["50 herhalingen: push-ups, squats en sit-ups door elkaar","100 herhalingen: push-ups, squats en sit-ups door elkaar","200 herhalingen: push-ups, squats en sit-ups door elkaar, plus 5 km hardlopen"],250:["4 km hardlopen","8 km hardlopen","15 km hardlopen"],300:["25 push-ups, 25 squats en 25 sit-ups","50 push-ups, 50 squats en 50 sit-ups","100 push-ups, 100 squats, 100 sit-ups en 5 km hardlopen"],365:["90 push-ups, verdeeld over de dag","180 push-ups, verdeeld over de dag","365 push-ups verdeeld over de dag, en samen 5 km hardlopen"]},
+MS={50:["50 push-ups en 4 km hardlopen","80 push-ups en 6 km hardlopen","120 push-ups en 8 km hardlopen"],100:["50 push-ups en 5 km hardlopen","100 push-ups en 8 km hardlopen","200 push-ups en 15 km hardlopen"],150:["100 squats en 5 km hardlopen","200 squats en 8 km hardlopen","300 squats en 12 km hardlopen"],200:["150 herhalingen: push-ups, squats en sit-ups door elkaar","250 herhalingen: push-ups, squats en sit-ups door elkaar, plus 5 km hardlopen","400 herhalingen: push-ups, squats en sit-ups door elkaar, plus 10 km hardlopen"],250:["8 km hardlopen","15 km hardlopen","21,1 km hardlopen, een halve marathon"],300:["75 push-ups, 75 squats en 75 sit-ups","150 push-ups, 150 squats en 150 sit-ups","250 push-ups, 250 squats, 250 sit-ups en 10 km hardlopen"],365:["365 push-ups, verdeeld over de dag","500 push-ups, verdeeld over de dag, en 5 km hardlopen","730 push-ups verdeeld over de dag, en samen 10 km hardlopen"]},
 SO=["Push","Cardio","Core","Hoofd","Benen","Combo","Herstel en fun"];
 const EK={mensen:"persoon",dingen:"ding",doelen:"doel",klusjes:"klusje",dagen:"dag",minuten:"minuut",danspasjes:"danspasje",potjes:"potje",porties:"portie",verdiepingen:"verdieping",grappen:"grap"};
 const COM=[KR,TR,BE,CO];
 function ch(d){if(MS[d])return{k:"Eindbaas",c:5,x:2,m:MM[d],t:MS[d]};
- const w=Math.floor((d-1)/7),c=(d-1)%7,g=1+1.3*w/51,F=[.25,.5,1];
+ const w=Math.floor((d-1)/7),c=(d-1)%7,g=1+1.5*w/51,F=[.4,.7,1];
  const st=(L,i,b)=>F.map(f=>{const[n,m]=L[i%L.length];return ev(b*m*g*f)+" "+n});
- const km=i=>F.map(f=>{const[n,m]=KM[i%5];return nl(hf((4+w*.13)*m*(f==.25?.35:f==.5?.6:1)))+" km "+n});
- const tp=L=>{const[t,a,b]=L[w%26];return(w<26?a:b).map(n=>{const q=t.replace("{}",nl(n));return n==="1"?q.replace(/\b1 (oprecht )?(\S+)/,(z,o,v)=>"1 "+(o||"")+(EK[v]||v)):q})};
- const co=()=>{const A=COM[w%4],a=st(A,w+3,20),r=F.map(f=>nl(hf((2.5+w*.07)*(f==.25?.4:f==.5?.6:1))));return a.map((s,i)=>s+" en "+r[i]+" km hardlopen")};
+ const km=i=>F.map(f=>{const[n,m]=KM[i%5];return nl(hf((6+w*.16)*m*(f==.4?.45:f==.7?.7:1)))+" km "+n});
+ const zw=(t,n)=>{if(/Slaap|glazen|slapen|verdiepingen/.test(t))return n;let v=+n*1.5;v=v<10?Math.round(v):Math.round(v/5)*5;if(/uur van social/.test(t))v=Math.min(24,v);return String(v)};
+ const tp=L=>{const[t,a,b]=L[w%26];return(w<26?a:b).map(n=>zw(t,n)).map(n=>{const q=t.replace("{}",nl(n));return n==="1"?q.replace(/\b1 (oprecht )?(\S+)/,(z,o,v)=>"1 "+(o||"")+(EK[v]||v)):q})};
+ const co=()=>{const A=COM[w%4],a=st(A,w+3,35),r=F.map(f=>nl(hf((4+w*.1)*(f==.4?.45:f==.7?.7:1))));return a.map((s,i)=>s+" en "+r[i]+" km hardlopen")};
  const trek=w%2,UP=trek?TR:KR,ui=trek?(w-1)/2:w/2,bij=(L,i)=>L[i%L.length][2];
- return{k:c===0&&trek?"Pull":SO[c],c,x:1,m:[bij(UP,ui),bij(KM,w),bij(CO,w),[],bij(BE,w),[...new Set([...bij(COM[w%4],w+3),6,7,8])],[5]][c],t:[()=>st(UP,ui,40),()=>km(w),()=>st(CO,w,40),()=>tp(HH),()=>st(BE,w,40),co,()=>tp(FF)][c]()}}
+ return{k:c===0&&trek?"Pull":SO[c],c,x:1,m:[bij(UP,ui),bij(KM,w),bij(CO,w),[],bij(BE,w),[...new Set([...bij(COM[w%4],w+3),6,7,8])],[5]][c],t:[()=>st(UP,ui,70),()=>km(w),()=>st(CO,w,70),()=>tp(HH),()=>st(BE,w,70),co,()=>tp(FF)][c]()}}
 
 export {ch,MS,SO};
