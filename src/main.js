@@ -9,6 +9,7 @@ const IC={vlam:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c1 3.5
  kal:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm-2 8v9h14v-9z"/></svg>`};
 const SLOT=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h2v11H5V10zm2.500 0h5V7a2.500 2.500 0 0 0-5 0z"/></svg>`;
 const NAMES=window.CHALLENGE?.names||["Thomas","Benjamin"],OTHER=()=>NAMES.find(x=>x!==me()?.name);
+const START="2027-01-01";let opgeruimd=0;
 let B,P=[],start="2027-01-01",ready=0,err="",tab=0,sel=2,gis=0,pick=null,boem="",busy=0,target=null,M3=null,mt;
 const ymd=()=>start.split("-").map(Number);
 const dnow=()=>{const n=new Date(),[y,m,d]=ymd();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(y,m-1,d))/864e5)+1};
@@ -70,7 +71,7 @@ function dagen(){const n=dnow(),m=me(),cw=Math.floor((Math.min(365,Math.max(1,n)
 // Herinnering en meldingen instellen
 function meld(){if(!B.v2||!K)return"";if(tijd===null){tijd="";B.tijd().then(t=>{tijd=t;draw()},()=>{tijd=null})}
  const aan=K.sub===true;return`<div class="tip"><h3>Herinnering</h3>${!aan?K.kan&&Notification.permission!=="denied"&&K.key?`<p class="m">Zet eerst meldingen aan op deze telefoon.</p><button class="b" data-a="aan">Meldingen aanzetten</button>`:`<p class="m">${K.ios&&!K.app?"Open de app vanaf je beginscherm om meldingen aan te zetten.":K.kan&&Notification.permission==="denied"?"Meldingen staan uit. Zet ze aan bij de instellingen van je telefoon, onder Berichtgeving en dan 365.":"Meldingen zijn nu niet beschikbaar op dit toestel."}</p>`
- :`<label for="hts" class="m">Is je opdracht nog niet gedaan, dan krijg je een melding om:</label><select id="hts">${["uit","17:00","18:00","19:00","20:00","21:00","22:00"].map(x=>`<option value="${x}" ${x===tijd?"selected":""}>${x==="uit"?"Geen herinnering":x}</option>`).join("")}</select>${B.fv>=2?`<button class="b g" data-a="test" ${busy?"disabled":""}>Stuur een testmelding</button>`:""}`}</div>`}
+ :`<label for="hts" class="m">Is je opdracht nog niet gedaan, dan krijg je een melding om:</label><select id="hts">${["uit","17:00","18:00","19:00","20:00","21:00","22:00"].map(x=>`<option value="${x}" ${x===tijd?"selected":""}>${x==="uit"?"Geen herinnering":x}</option>`).join("")}</select>`}</div>`}
 function ik(){const m=me();if(!m)return`<h2>Doe eerst mee bij Vandaag</h2>`;const i=P.indexOf(m),v=lev(m),t=T();
  const NM=["Borst","Schouders","Biceps","Triceps","Abs","Herstel","Kuiten","Hamstrings","Benen","Rug"],N=10,sc=Array(N).fill(0),mxs=Array(N).fill(0);let cs=0,cm=0;
  for(let d=1;d<=t;d++){const c=ch(d),l=L(m,d);c.m.forEach(k=>{mxs[k]+=3;sc[k]+=l});if(c.c===1){cm+=3;cs+=l}}
@@ -85,7 +86,7 @@ function ik(){const m=me();if(!m)return`<h2>Doe eerst mee bij Vandaag</h2>`;cons
  ${VF?.html(busy)||""}
  <div class="tip"><h3>Medailles</h3><div class="bad">${BD.map(b=>`<div class="${b[2]?"":"n"}"><i>${b[0]}</i>${b[1]}</div>`).join("")}</div></div>
  ${meld()}
- <form class="tip" id="sd"><h3>Instellingen</h3><label for="sdi" class="m">Startdatum van de challenge</label><div class="rij2"><input type="date" id="sdi" required value="${start}"><button class="b g">Opslaan</button></div>${B.link?`<button type="button" class="b g" data-a="link">Kopieer link voor ${esc(OTHER())}</button>`:""}${B.room?`<button type="button" class="lnk m" data-a="wissel">Niet ${esc(m.name)}? Wissel van speler</button>`:""}</form>
+ ${B.link&&P.length<2?`<div class="tip"><h3>${esc(OTHER())} uitnodigen</h3><button type="button" class="b g" data-a="link">Kopieer link voor ${esc(OTHER())}</button></div>`:""}
  <details class="tip"><summary>Spelregels</summary><p>Easy is 1 punt, average 2 en hard 3. Eindbazen tellen dubbel. Met 3 punten klim je een hele trede.</p><p>Het hardloopprogramma is voor jezelf en geeft geen punten in het duel. Loop je op een cardiodag, dan mag je dat loopje ook voor je opdracht gebruiken als de afstand klopt.</p><p>Je kunt alleen vandaag en gisteren afvinken.</p><p>Verdeel grote aantallen over de dag. Heb je pijn of ben je ziek, kies dan easy of sla over.</p></details>`}
 
 const V=[vandaag,duel,dagen,ik],last=[];
@@ -146,7 +147,7 @@ $("zoom").onclick=()=>{const f=!M3?.isFar;M3?.far(f);$("hero").classList.toggle(
 try{M3=berg($("cv"),$("lab"),still)}catch(e){console.warn("geen 3D",e);$("cv").hidden=true;$("zoom").hidden=true}
 {const el=$("intro");if(el){M3?.show(false);const i=intro(el,still,()=>M3?.show(tab===0));window.__intro=i}}
 let dd=dnow();setInterval(()=>{if(dnow()!==dd){dd=dnow();gis=0;sel=2;draw()}},2e4);
-(async()=>{const tm=setTimeout(()=>say("Laden duurt lang. Check je internet.",1),1e4);B=await backend();if(B.chat){K=chat({B,$,esc,av,col,say,ls,me,P:()=>P,go,geladen:()=>ready,opnieuw:()=>draw(),verklein});$("ct").hidden=false;$("nav").classList.add("vijf");if(naarChat)go(4)}B.sub(s=>{clearTimeout(tm);start=/^\d{4}-\d\d-\d\d$/.test(s.start)?s.start:start;REA=s.reacties||[];P=[...s.players].sort((a,b)=>(NAMES.indexOf(a.name)+9)%9-(NAMES.indexOf(b.name)+9)%9);err="";if(!ready&&B.login)say("Je bent niet ingelogd, dus dit blijft alleen op dit toestel.");ready=1;draw()},m=>{clearTimeout(tm);err=m;say(m);draw()});draw()})();
+(async()=>{const tm=setTimeout(()=>say("Laden duurt lang. Check je internet.",1),1e4);B=await backend();if(B.chat){K=chat({B,$,esc,av,col,say,ls,me,P:()=>P,go,geladen:()=>ready,opnieuw:()=>draw(),verklein});$("ct").hidden=false;$("nav").classList.add("vijf");if(naarChat)go(4)}B.sub(s=>{clearTimeout(tm);start=/^\d{4}-\d\d-\d\d$/.test(s.start)?s.start:start;{const n=new Date(),vd=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;if(vd<START){if(start!==START&&B.kind==="supabase"&&!opgeruimd){B.setStart(START).catch(()=>{})}start=START;const mi=(s.players||[]).find(p=>p.id===B.uid);if(mi&&!opgeruimd&&B.kind==="supabase"){opgeruimd=1;ls.set("open",{});const k=Object.keys(mi.days||{}).filter(x=>/^\d+$/.test(x)&&mi.days[x]&&(mi.days[x].l||mi.days[x].p));if(k.length)B.save({days:Object.fromEntries(k.map(x=>[x,{l:0,a:null}]))}).catch(()=>{})}}}REA=s.reacties||[];P=[...s.players].sort((a,b)=>(NAMES.indexOf(a.name)+9)%9-(NAMES.indexOf(b.name)+9)%9);err="";if(!ready&&B.login)say("Je bent niet ingelogd, dus dit blijft alleen op dit toestel.");ready=1;draw()},m=>{clearTimeout(tm);err=m;say(m);draw()});draw()})();
 // Nieuwe versie online? Dan ververst de app zichzelf, maar niet terwijl je typt, uploadt of een filmpje kijkt.
 const nieuw=async()=>{if(!window.CHALLENGE||document.hidden)return;try{const r=await fetch("versie.txt",{cache:"no-store"}),v=r.ok&&(await r.text()).trim();
  if(/^\d+$/.test(v||"")&&+v>+VERSIE&&sessionStorage.getItem("v")!==v&&!busy&&!boem&&!$("ci").value&&!$("dlg").open&&![...document.querySelectorAll("video")].some(x=>!x.paused)){sessionStorage.setItem("v",v);location.reload()}}catch{}};
