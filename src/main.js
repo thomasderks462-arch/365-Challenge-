@@ -1,4 +1,4 @@
-import{ch,MS,SO}from"./challenges.js";import{backend,ls}from"./backend.js";import{berg}from"./scene.js";import{chat}from"./chat.js";import{loop,PLAN,stand}from"./run.js";import{intro}from"./intro.js";import{verklein,voortgang}from"./fotos.js";
+import{ch,MS,SO}from"./challenges.js";import{backend,ls}from"./backend.js";import{berg}from"./scene.js";import{chat}from"./chat.js";import{loop,PLAN,stand}from"./run.js";import{intro}from"./intro.js";import{verklein,voortgang,filmBeelden,fotoBeeld}from"./fotos.js";
 let rw=null;const runop=r=>doe(()=>B.save({days:{run:r}}));
 const naarChat=location.hash==="#chat";let K=null,REA=[],tijd=null,dlgD=0,VF=null;
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),LN=["Easy","Average","Hard"],still=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -28,6 +28,7 @@ const rea=(p,d)=>{if(!B.v2||!L(p,d))return"";const x=e=>REA.filter(r=>r[1]===p.i
 const dagIn=d=>{const c=ch(d),z=d<dnow()||open()[d]||me()&&L(me(),d);return`<p class="m">${esc(datum(d))}</p>`+(z?c.t.map((t,i)=>`<p><strong>${LN[i]}</strong><br>${esc(t)}</p>`).join(""):"<p>Draai eerst je kaart om bij Vandaag.</p>")+P.map((p,i)=>L(p,d)?`<div class="pl" style="background:var(--c2)">${av(p,i)}<strong>${esc(p.name)}</strong><span>${LN[L(p,d)-1]}</span>${med(p.days[d])}${rea(p,d)}</div>`:"").join("")};
 const open=()=>ls.get("open")||{},T=()=>Math.min(365,Math.max(1,dnow()));
 const day=()=>{const n=dnow();return n===366?365:n-gis};
+const proofAI=()=>`<div class="act"><button class="b" data-a="film" ${busy?"disabled":""}>${IC.cam}Film je bewijs</button><p class="m klein mid" style="text-align:center">Een AI bekijkt je filmpje. Pas als het goedgekeurd is, tellen je punten.</p></div>`;
 const proof=()=>`<div class="act"><button class="b" data-a="chat" ${busy?"disabled":""}>${IC.vink}${B.kind==="proef"?"Gedaan":"Gedaan, bewijs staat in de chat"}</button>${B.noUpload?"":`<button class="b g" data-a="up" ${busy?"disabled":""}>${IC.cam}Foto of filmpje uploaden</button>`}</div>`;
 const levels=(S,c)=>`<div class="lv">${LN.map((x,i)=>`<button data-l="${i}" ${S!=null&&i<S?"disabled":""} ${c?`aria-pressed="${sel===i}"`:""}><b>${x}</b>${c?`<small>${(i+1)*c.x} ${(i+1)*c.x===1?"punt":"punten"}</small>`:""}</button>`).join("")}</div>`;
 
@@ -44,8 +45,8 @@ function vandaag(){
  if(n<1)return kop+`<div class="tip aftel"><span class="pill">${IC.kal}${esc(datum(1))}</span><div class="big">${1-n}</div><p>${n===0?"dag":"dagen"} tot de eerste opdracht</p></div>`+vriend;
  if(n>366)return kop+`<div class="tip aftel"><div class="big">365</div><p>Jullie staan op de top.</p></div>`;
  const d=day(),c=ch(d),done=L(m,d),om=done||open()[d];
- const kaart=`<div class="flip"><div class="kaart ${om?"om klaar":""}" id="kaart"><button class="ach" data-a="om" ${om?"tabindex=-1 aria-hidden=true":""}><span class="tag">Dag ${d}${c.x>1?", eindbaas":""}</span><span class="vraag">?</span><span>${c.x>1?"Dubbele punten. Tik om te onthullen":"Tik om je opdracht te onthullen"}</span></button><div class="voor" ${om?"":"inert"}><div class="r sp"><span class="pill">${c.k}${c.x>1?", dubbel":""}</span><span class="m">${d!==n?esc(datum(d,{weekday:"long"})):"Dag "+d}</span></div><h2 id="op">${esc(c.t[done?done-1:sel])}</h2>${done?`<div class="okk">${IC.vink}<div><strong>Gedaan op ${LN[done-1].toLowerCase()}</strong><br><span class="m">+${pts(m,d)*10} xp</span></div></div>${rea(m,d)}<button class="lnk m" data-a="undo" ${busy?"disabled":""}>Ongedaan maken</button>`:levels(null,c)+proof()}</div></div></div>`;
- const tegen=P.filter(p=>p.id!==m.id).map(p=>{const l=L(p,d);return`<div class="pl">${av(p,P.indexOf(p))}<div><strong>${esc(p.name)}</strong><br><span class="m">${l?`Op ${LN[l-1].toLowerCase()}, +${pts(p,d)*10} xp`:"Nog niet gedaan"}</span></div><span class="st ${l?"ok":""}">${l?"Klaar":"Bezig"}</span>${l?med(p.days[d])+rea(p,d):""}</div>`}).join("");
+ const kaart=`<div class="flip"><div class="kaart ${om?"om klaar":""}" id="kaart"><button class="ach" data-a="om" ${om?"tabindex=-1 aria-hidden=true":""}><span class="tag">Dag ${d}${c.x>1?", eindbaas":""}</span><span class="vraag">?</span><span>${c.x>1?"Dubbele punten. Tik om te onthullen":"Tik om je opdracht te onthullen"}</span></button><div class="voor" ${om?"":"inert"}><div class="r sp"><span class="pill">${c.k}${c.x>1?", dubbel":""}</span><span class="m">${d!==n?esc(datum(d,{weekday:"long"})):"Dag "+d}</span></div><h2 id="op">${esc(c.t[done?done-1:sel])}</h2>${done?`<div class="okk">${IC.vink}<div><strong>Gedaan op ${LN[done-1].toLowerCase()}</strong><br><span class="m">+${pts(m,d)*10} xp${m.days[d].ok==="ai"?", goedgekeurd door de AI":m.days[d].ok==="maat"?`, goedgekeurd door ${esc(m.days[d].door||"je maatje")}`:""}</span>${m.days[d].r?`<br><span class="klein">${esc(m.days[d].r)}</span>`:""}</div></div>${rea(m,d)}<button class="lnk m" data-a="undo" ${busy?"disabled":""}>Ongedaan maken</button>`:(B.ai&&m.days[d]?.af?`<div class="afk"><strong>Afgekeurd door de AI</strong><span>${esc(m.days[d].af)}</span><span class="m klein">${esc(OTHER())} kan het nog goedkeuren, of film het opnieuw.</span></div>`:"")+levels(null,c)+(B.ai?proofAI():proof())}</div></div></div>`;
+ const tegen=P.filter(p=>p.id!==m.id).map(p=>{const l=L(p,d);return`<div class="pl">${av(p,P.indexOf(p))}<div><strong>${esc(p.name)}</strong><br><span class="m">${l?`Op ${LN[l-1].toLowerCase()}, +${pts(p,d)*10} xp`:"Nog niet gedaan"}</span></div><span class="st ${l?"ok":""}">${l?"Klaar":"Bezig"}</span>${l?med(p.days[d])+rea(p,d):B.ai&&p.days[d]?.af?`<div class="afk breed"><strong>Afgekeurd door de AI, op ${LN[(p.days[d].p||1)-1].toLowerCase()}</strong><span>${esc(p.days[d].af)}</span><span class="m klein">Bekijk het bewijs. Klopt het wel?</span></div>${med(p.days[d])}<button class="b breed" data-a="maat" data-o="${esc(p.id)}" data-rd="${d}" ${busy?"disabled":""}>${IC.vink}Toch goedkeuren</button>`:""}</div>`}).join("");
  return kop+kaart+(tegen?`<div class="vs">${tegen}</div>`:"")+vriend+(d>1&&n<366||gis?`<button class="lnk mid" data-a="gis">${gis?"Terug naar vandaag":"Gisteren vergeten? Vink hem nog af"}</button>`:"")}
 
 function duel(){
@@ -95,6 +96,15 @@ function go(t){tab=t;[0,1,2,3,4].forEach(i=>$("v"+i).hidden=i!==t);K?.open(t===4
 async function doe(f){if(busy)return 0;busy=1;draw();try{await f();return 1}catch(e){say(e.message||"Dat is niet gelukt.");return 0}finally{busy=0;draw();if(dlgD&&$("dlg").open)$("dlb").innerHTML=dagIn(dlgD)}}
 async function finish(t,a,v){if(t.intro!=null){boem=["Now ur not a beginner no more","Average? Nah, not anymore","No way back. Let's go"][t.intro];if(!await doe(()=>B.save({stage:t.intro+1})))boem="";else pick=null;draw()}
  else{const o=lev(me()).n;if(await doe(()=>B.save({days:{[t.d]:{l:t.l,a:a||null,v:!!v,t:Date.now()}}}))){$("mn").scrollTo({top:0,behavior:still?"auto":"smooth"});if(!t.stil)B.klaar?.(t.d);M3?.boem();navigator.vibrate?.(60);const k=lev(me());say(k.n>o?`Level ${k.n}! Je bent nu ${k.rang}`:"Lekker, omhoog!")}}}
+// Bewijs laten keuren: beelden eruit halen, bewijs bewaren, AI laten oordelen.
+async function keur(f,t){if(busy)return;const foto=f.type.startsWith("image/");if(!foto&&!f.type.startsWith("video/"))return say("Kies een filmpje of een foto.");
+ const o=lev(me()).n;let r=null;busy=1;draw();
+ try{say(foto?"Foto bekijken…":"Filmpje bekijken…",1);const x=foto?await fotoBeeld(f):await filmBeelden(f,p=>say(`Filmpje bekijken… ${Math.round(p*100)}%`,1));
+  say("Bewijs uploaden…",1);const film=!foto&&B.accept.includes(f.type)&&f.size<=B.max*1048576;let bew=null;try{bew=await B.upload(film?f:x.plaat)}catch{}
+  say("De AI keurt je bewijs…",1);r=await B.keur({dag:t.d,l:t.l,taak:ch(t.d).t[t.l-1],duur:x.duur,frames:x.beelden,bewijs:bew});await B.ververs()}
+ catch(e){say(e.message||"Dat is niet gelukt.")}finally{busy=0;draw()}
+ if(!r)return;if(r.goed){$("mn").scrollTo({top:0,behavior:still?"auto":"smooth"});M3?.boem();navigator.vibrate?.(60);const k=lev(me());say(k.n>o?`Goedgekeurd! Level ${k.n}, je bent nu ${k.rang}.`:"Goedgekeurd! "+r.reden,1)}else say("Afgekeurd: "+r.reden,1)}
+$("msg").onclick=()=>say("");
 const tgt=()=>(me().stage||0)<3?{intro:pick}:{d:day(),l:sel+1};
 document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.f){$("fgi").src=b.dataset.f;$("fgw").hidden=!b.dataset.vid;$("fgw").dataset.vid=b.dataset.vid||"";$("fgw").textContent="Verwijderen";return $("fg").showModal()}
@@ -107,6 +117,8 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button");i
   case"ok":boem="";draw();break;case"back":pick=null;draw();break;case"gis":gis=gis?0:1;draw();break;
   case"chat":finish(tgt());break;case"undo":{const d=day();doe(()=>B.save({days:{[d]:{l:0,a:null}}}));break}
   case"up":target=tgt();$("file").accept=B.accept.join();$("file").value="";$("file").click();break;
+  case"film":target={d:day(),l:sel+1};$("file").accept="video/*,image/*";$("file").value="";$("file").click();break;
+  case"maat":doe(()=>B.maat(b.dataset.o,+b.dataset.rd)).then(k=>k&&say("Goedgekeurd. Zijn punten tellen."));break;
   case"rea":doe(()=>B.react(b.dataset.o,+b.dataset.rd,b.dataset.e));break;
   case"vfoto":$("vfi").value="";$("vfi").click();break;
   case"aan":await K.aan();break;
@@ -119,7 +131,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button");i
   case"wissel":{const n=OTHER();$("dlt").textContent=`Ben jij ${n}?`;$("dlb").innerHTML=`<p>Deze telefoon staat nu op ${esc(me().name)}. Als je wisselt, vink je af en chat je voortaan als ${esc(n)}.</p><button class="b" data-a="wisselja">Ja, ik ben ${esc(n)}</button>`;$("dlg").showModal();break}
   case"wisselja":{const n=OTHER();if(await doe(()=>B.join(n,B.room))){$("dlg").close();boem="";pick=null;gis=0;tijd=null;last.length=0;draw();say(`Vanaf nu ben jij ${n}.`)}break}
   case"link":try{await navigator.clipboard.writeText(B.link);say(`Link gekopieerd. Stuur hem naar ${OTHER()}.`)}catch{say(B.link,1)}}});
-$("file").onchange=async()=>{const f=$("file").files[0];if(!f||!target)return;if(!B.accept.includes(f.type))return say("Dit bestandstype kan hier niet. Upload een foto, of stuur het filmpje in jullie chat.");if(f.size>B.max*1048576)return say(`Dit bestand is groter dan ${B.max} MB. Maak het korter of stuur het in jullie chat.`);
+$("file").onchange=async()=>{const f=$("file").files[0];if(!f||!target)return;if(B.ai&&target.d)return keur(f,target);if(!B.accept.includes(f.type))return say("Dit bestandstype kan hier niet. Upload een foto, of stuur het filmpje in jullie chat.");if(f.size>B.max*1048576)return say(`Dit bestand is groter dan ${B.max} MB. Maak het korter of stuur het in jullie chat.`);
  let id;say("Uploaden…",1);if(await doe(async()=>{id=await B.upload(f.type.startsWith("image")?await verklein(f):f)})){say("");finish(target,id,f.type.startsWith("video"))}};
 document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="pl"){const h=/#[0-9A-F]{10}(-[a-z]+)?/i.exec($("pli").value)?.[0];if(!h)return say("Dit is geen goede link. Kopieer hem nog eens helemaal.");location.hash=h;location.reload()}else if(e.target.id==="sd"){const v=$("sdi").value;$("sdi").blur();doe(()=>B.setStart(v)).then(k=>k&&say("Startdatum opgeslagen."))}});
 $("mn").addEventListener("scroll",()=>$("app").classList.toggle("laag",$("mn").scrollTop>30),{passive:true});

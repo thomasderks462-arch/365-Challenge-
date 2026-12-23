@@ -16,3 +16,20 @@ export function voortgang(esc,klaar){
   async bewaar(f){const d=await(await verklein(f,1400)).arrayBuffer();try{await navigator.storage?.persist?.()}catch{}await tx("readwrite",s=>s.put({id:mnd(),d}));b=null;await laad()},
   async weg(id){await tx("readwrite",s=>s.delete(id));await laad()},
   kies(w,id){if(w==="a")a=id;else b=id},naam}}
+
+// Beelden uit een filmpje halen: ongeveer een per seconde, klein genoeg om snel te versturen.
+const laadImg=src=>new Promise((ok,nee)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=nee;i.src=src});
+async function plaat(fr){const k=fr.length>=12?12:fr.length,cols=k>=12?4:Math.min(k,3),rows=Math.ceil(k/cols),im=await Promise.all(Array.from({length:k},(_,i)=>laadImg("data:image/jpeg;base64,"+fr[Math.floor(i*fr.length/k)]))),w=im[0].width,h=im[0].height,c=document.createElement("canvas");
+ c.width=cols*w;c.height=rows*h;const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,c.width,c.height);im.forEach((m,i)=>x.drawImage(m,(i%cols)*w,Math.floor(i/cols)*h,w,h));return new Promise(ok=>c.toBlob(ok,"image/jpeg",.8))}
+export async function filmBeelden(f,voortgang){const u=URL.createObjectURL(f),v=document.createElement("video");v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";v.src=u;
+ try{await new Promise((ok,nee)=>{const t=setTimeout(()=>nee(new Error("Het filmpje laden duurt te lang. Probeer een korter filmpje.")),25000);v.onloadeddata=()=>{clearTimeout(t);ok()};v.onerror=()=>{clearTimeout(t);nee(new Error("Dit filmpje kan niet gelezen worden. Probeer een ander filmpje."))}});
+  try{await v.play();v.pause()}catch{}
+  const duur=v.duration;if(!isFinite(duur)||duur<2)throw new Error("Dit filmpje is te kort.");
+  const s=384/Math.max(v.videoWidth||384,v.videoHeight||384),c=document.createElement("canvas");c.width=Math.round((v.videoWidth||384)*s);c.height=Math.round((v.videoHeight||384)*s);const x=c.getContext("2d",{willReadFrequently:true});
+  const n=Math.max(4,Math.min(180,Math.round(duur))),uit=[];let licht=0;
+  for(let i=0;i<n;i++){v.currentTime=Math.min(duur-.05,(i+.5)*duur/n);await new Promise(ok=>{const t=setTimeout(ok,4000);v.onseeked=()=>{clearTimeout(t);ok()}});
+   x.drawImage(v,0,0,c.width,c.height);if(i%10===0){const d=x.getImageData(0,0,c.width,c.height).data;let som=0;for(let j=0;j<d.length;j+=400)som+=d[j]+d[j+1]+d[j+2];if(som/(d.length/400)>24)licht++}
+   uit.push(c.toDataURL("image/jpeg",.6).split(",")[1]);voortgang?.((i+1)/n)}
+  if(!licht)throw new Error("Je telefoon liet de beelden van dit filmpje niet zien. Probeer het nog eens, of film opnieuw.");
+  return{beelden:uit,duur:Math.round(duur),plaat:await plaat(uit)}}finally{v.removeAttribute("src");v.load();URL.revokeObjectURL(u)}}
+export async function fotoBeeld(f){const b=await verklein(f,1024),u=URL.createObjectURL(b);try{const i=await laadImg(u),s=768/Math.max(i.width,i.height),c=document.createElement("canvas");c.width=Math.round(i.width*Math.min(1,s));c.height=Math.round(i.height*Math.min(1,s));c.getContext("2d").drawImage(i,0,0,c.width,c.height);return{beelden:[c.toDataURL("image/jpeg",.75).split(",")[1]],duur:0,plaat:b}}finally{URL.revokeObjectURL(u)}}
