@@ -18,7 +18,7 @@ Samen met een vriend een berg van 365 treden beklimmen. Elke dag gaat er één g
 
 4. Plak daarna ook `update-2.sql` in de **SQL Editor** en klik op **Run**. Die voegt de herinnering, de melding als de ander klaar is, foto's in de chat en reacties toe. Zet ook de nieuwste `index.ts` in de functie `Melding`.
 
-5. **AI-keuring:** plak `update-3.sql` in de **SQL Editor** en klik op **Run**. Zet de nieuwste `index.ts` in de functie `Melding`. Maak een gratis sleutel bij Google AI Studio en zet die in Supabase bij **Edge Functions > Secrets** als `GEMINI_API_KEY`. Daarna tellen punten pas als de AI je filmpje heeft goedgekeurd, of als je maatje het alsnog goedkeurt.
+5. **AI-keuring:** plak `update-3.sql` in de **SQL Editor** en klik op **Run**. Zet de nieuwste `index.ts` in de functie `Melding`. Zonder sleutel keurt je maatje je bewijs. Wil je een AI laten keuren, maak dan een gratis sleutel bij Google AI Studio en zet die in Supabase bij **Edge Functions > Secrets** als `GEMINI_API_KEY`. Daarna tellen punten pas als de AI je filmpje heeft goedgekeurd, of als je maatje het alsnog goedkeurt.
 
 Voortgangsfoto's staan alleen op je eigen telefoon en worden nergens naartoe gestuurd.
 

@@ -126,8 +126,8 @@ Deno.serve(async (req) => {
 
     // Bewijs laten keuren door de AI.
     if (b.doe === "keur") {
+      // Zonder GEMINI_API_KEY keurt je maatje het bewijs. Met de sleutel keurt eerst de AI.
       const key = Deno.env.get("GEMINI_API_KEY");
-      if (!key) return json({ error: "De AI staat nog niet klaar: de sleutel GEMINI_API_KEY ontbreekt in Supabase." }, 503);
       const [t] = await sql`select (now() at time zone 'Europe/Amsterdam')::date - start + 1 as dag from public.rooms where code = ${me.room}`;
       const d = Number(b.dag), l = Number(b.l);
       if (!(d === t.dag || d === t.dag - 1) || d < 1 || d > 365 || ![1, 2, 3].includes(l)) return json({ error: "Deze dag kun je nu niet laten keuren." }, 400);
@@ -140,8 +140,15 @@ Deno.serve(async (req) => {
       if (n >= 12) return json({ error: "Je hebt vandaag al vaak laten keuren. Vraag je maatje om het goed te keuren." }, 429);
       await sql`insert into public.keuringen(player) values (${me.id})`;
       const taak = String(b.taak || "").slice(0, 300);
-      const o = await keurMetAI(key, taak, duur, beelden);
       const basis = { a: bewijs, v: !!bewijs && !bewijs.endsWith(".jpg"), t: Date.now() };
+      if (!key) {
+        if (!bewijs) return json({ error: "Je bewijs is niet goed geupload. Probeer het nog eens." }, 400);
+        await sql`update public.players set days = days || ${sql.json({ [d]: { ...basis, p: l, wacht: true } })} where id = ${me.id}`;
+        for (const a of await sql`select id from public.players where room = ${me.room} and id <> ${me.id}`)
+          await zend(a.id, k, { title: `Keur ${me.name} zijn dag ${d}`, body: `Op ${["easy", "average", "hard"][l - 1]}: ${taak}. Bekijk het bewijs en keur het goed.`, tag: `keur-${d}`, naar: "vandaag" });
+        return json({ goed: false, wacht: true, reden: "Je bewijs is verstuurd. Je maatje moet het nog goedkeuren." });
+      }
+      const o = await keurMetAI(key, taak, duur, beelden);
       if (o?.goed) {
         await sql`update public.players set days = days || ${sql.json({ [d]: { ...basis, l, ok: "ai", r: o.reden } })} where id = ${me.id}`;
         await meldKlaar(me, k, d, l);
@@ -162,7 +169,7 @@ Deno.serve(async (req) => {
       if (!o || !x?.p || gedaan(o.days, d)) return json({ error: "Er is hier niets om goed te keuren." }, 400);
       const [t] = await sql`select (now() at time zone 'Europe/Amsterdam')::date - start + 1 as dag from public.rooms where code = ${me.room}`;
       if (d < t.dag - 2) return json({ error: "Deze dag is te lang geleden." }, 400);
-      const { p, af, ...rest } = x;
+      const { p, af, wacht, ...rest } = x;
       await sql`update public.players set days = days || ${sql.json({ [d]: { ...rest, l: p, ok: "maat", door: me.name } })} where id = ${o.id}`;
       await zend(o.id, k, { title: `${me.name} keurde dag ${d} goed`, body: "Je punten tellen. Lekker bezig!", tag: `maat-${d}`, naar: "vandaag" });
       return json({ ok: true });
