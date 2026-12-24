@@ -33,9 +33,9 @@ export function berg(cv,labels,still){
   add(new CapsuleGeometry(.2,.3,4,12),m,0,.62,0);add(new SphereGeometry(.2,16,12),sk,0,1.12,0);[-1,1].forEach(s=>add(new SphereGeometry(.028,8,6),dk,s*.075,1.11,.185));const cap=add(new SphereGeometry(.215,16,8,0,TAU,0,1.5),m,0,1.15,0);cap.rotation.x=-.15;add(new BoxGeometry(.3,.36,.18),dk,0,.68,-.24);
   g.l=[-1,1].map(s=>add(new CapsuleGeometry(.075,.2,3,8),dk,s*.11,.2,0));g.h=[-1,1].map(s=>{const o=add(new CapsuleGeometry(.06,.26,3,8),m,s*.28,.66,.02);o.rotation.z=s*.35;return o});g.scale.setScalar(1.12);S.add(g);g.n=null;g.off=i%2?.24:-.2;return g};
  let W=[],me=0,far=0,F=0,drag=0,vel=0,today=1,conf=null,ct=0,on=true,dirty=2,w=0,h=0;
- const COL=["#2f8cff","#ededed","#ff6b8a","#5be39a"],v=new Vector3(),A=n=>step(Math.max(.6,n));
+ const COL=["#c6f432","#f2f2f2","#ff6b8a","#5bc8e3"],v=new Vector3(),A=n=>step(Math.max(.6,n));
  const set=(ps,mi,day)=>{today=Math.max(1,Math.min(365,day));wolk(today);me=Math.max(0,mi);
-  ps.forEach((p,i)=>{if(!W[i]){const g=pop(COL[i%4],i);const l=document.createElement("span");l.style.setProperty("--c",COL[i%4]);l.style.color=i%4===0?"#fff":"#111";labels.append(l);W[i]={g,l,n:p.n}}if(W[i].to!=null&&W[i].to!==p.n&&!still)W[i].walk=1;W[i].to=p.n;if(still)W[i].n=p.n;W[i].l.textContent=p.name});
+  ps.forEach((p,i)=>{if(!W[i]){const g=pop(COL[i%4],i);const l=document.createElement("span");l.style.setProperty("--c",COL[i%4]);l.style.color="#14170a";labels.append(l);W[i]={g,l,n:p.n}}if(W[i].to!=null&&W[i].to!==p.n&&!still)W[i].walk=1;W[i].to=p.n;if(still)W[i].n=p.n;W[i].l.textContent=p.name});
   while(W.length>ps.length){const o=W.pop();S.remove(o.g);o.l.remove()}
   for(let i=0;i<365;i++)st.setColorAt(i,C.set(i+1===today?"#ff5a36":W[me]&&i+1<=ps[me].n?COL[me%4]:"#d9c0ae"));st.instanceColor.needsUpdate=true;dirty=2};
  const boem=()=>{if(still)return;if(conf)S.remove(conf.m);const m=new InstancedMesh(new BoxGeometry(.12,.12,.03),new MeshBasicMaterial(),90),s=A(W[me]?.to||1),d=[];for(let i=0;i<90;i++){m.setColorAt(i,C.set([...COL,"#ff5a36","#fff"][i%6]));d.push([s.x,s.y+1.2,s.z,(Math.random()-.5)*5,3+Math.random()*5,(Math.random()-.5)*5])}m.frustumCulled=false;S.add(m);conf={m,d};ct=0};

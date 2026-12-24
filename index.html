@@ -2,7 +2,7 @@
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>365 challenge</title>
 <meta name="claude:search" content="Een challenge-app voor vrienden in 3D. Samen beklim je een berg van 365 treden: elke dag draai je een geheime opdracht om en kies je easy, average of hard. Met punten, levels, streaks, weekduel en bewijs met foto of filmpje. Ook wel: habit tracker, fitnessgame, levelsysteem.">
-<meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="365">
+<meta name="theme-color" content="#1a1d21"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="365">
 <!--PWA--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/180.png"><link rel="icon" href="icons/192.png"><!--/PWA-->
 <style>
 :root{color-scheme:dark;--bg:#0b1c22;--c1:#132d35;--c2:#1c3d47;--ink:#f3fbfa;--mut:#a3bfc3;--hot:#ff5a36;--hotd:#b8321a;--p0:#ffd21f;--p1:#49b6ff;--p2:#ff7ac0;--p3:#b6f04a}
@@ -27,9 +27,9 @@ html{background:#081519}body{background:#081519;position:fixed;inset:0;height:10
 #app.berg #sb{position:absolute;inset:0 0 auto;z-index:4;opacity:0;pointer-events:none}#app.berg.laag #sb{opacity:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><style>
-#intro{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-content:center;justify-items:center;gap:6px;padding-bottom:6vh;animation:nood 0s 9s forwards}@keyframes nood{to{visibility:hidden}}
+#intro{position:fixed;inset:0;z-index:50;background:#1a1d21;display:grid;place-content:center;justify-items:center;gap:6px;padding-bottom:6vh;animation:nood 0s 9s forwards}@keyframes nood{to{visibility:hidden}}
 #intro canvas{width:min(100vw,54vh,520px);aspect-ratio:1;display:block}#intro.plat canvas{display:none}#intro img{display:none;width:190px;border-radius:44px;margin-bottom:24px}#intro.plat img{display:block}
-#intro p{font-family:var(--f);font-weight:800;font-size:clamp(40px,12vw,64px);line-height:1;text-align:center;color:#fff;opacity:0;letter-spacing:-.03em}#intro p span{display:block;color:#2f8cff}
+#intro p{font-family:var(--f);font-weight:800;font-size:clamp(40px,12vw,64px);line-height:1;text-align:center;color:#fff;opacity:0;letter-spacing:-.03em}#intro p span{display:block;color:#c6f432}
 #intro.tekst p{opacity:1;animation:klap .45s cubic-bezier(.2,1.7,.4,1)}@keyframes klap{from{opacity:0;transform:scale(2.6)}}
 #intro.weg{opacity:0;transform:scale(1.5);pointer-events:none;transition:opacity .42s,transform .45s}
 </style><div id="intro" aria-hidden="true"><canvas></canvas><img src="icons/192.png" alt=""><p>Locked in<span>maatje</span></p></div>
@@ -134,43 +134,44 @@ details.tip>summary{cursor:pointer;list-style:none;display:flex;justify-content:
 nav{background:#08151a}nav button{gap:3px;font-size:12px}nav svg{width:24px;height:24px;padding:3px 16px;box-sizing:content-box;border-radius:14px;transition:background .2s}nav [aria-current=true] svg{background:#ffd21f26}
 #cn{left:calc(50% + 8px)}
 /* ===== Strak ontwerp: zwart, wit en een blauw accent ===== */
-:root{--f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",system-ui,sans-serif;--bg:#000;--c1:#141416;--c2:#232326;--ink:#fff;--mut:#8e8e93;--hot:#2f8cff;--hotd:#1f6fd6;--p0:#2f8cff;--p1:#ededed;--p2:#ff6b8a;--p3:#5be39a;--card:#141416;--line:#ffffff12}
-html,body{background:#000}body{font:500 16px/1.45 var(--f);letter-spacing:-.01em}
+:root{--f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",system-ui,sans-serif;--bg:#1a1d21;--c1:#25292e;--c2:#32373d;--ink:#fff;--mut:#9aa1a9;--hot:#c6f432;--hotd:#a6d11c;--p0:#c6f432;--p1:#f2f2f2;--p2:#ff6b8a;--p3:#5be39a;--card:#25292e;--line:#ffffff12}
+html,body{background:#1a1d21}body{font:500 16px/1.45 var(--f);letter-spacing:-.01em}
 h1,h2,h3,.big{font-family:var(--f);font-weight:700;letter-spacing:-.025em;line-height:1.1}h2{font-size:28px}.tip h3{font-size:20px}.ph h2{font-size:32px}
 .tip,.pl,.kn>div,.kaartje,.voor{background:var(--card);border:0;border-radius:16px;box-shadow:none}
-.b{background:var(--hot);color:#fff;border-radius:12px;box-shadow:none;font-weight:600;padding:12px 18px;transition:opacity .15s}.b:active{transform:none;box-shadow:none;opacity:.7}.b.g{background:var(--c2);border:0;box-shadow:none;color:#fff}.b.g:active{box-shadow:none}
+.b{background:var(--hot);color:#14170a;border-radius:12px;box-shadow:none;font-weight:600;padding:12px 18px;transition:opacity .15s}.b:active{transform:none;box-shadow:none;opacity:.7}.b.g{background:var(--c2);border:0;box-shadow:none;color:#fff}.b.g:active{box-shadow:none}
 .lnk{color:var(--hot);text-decoration:none}.m{color:var(--mut)}
 input,select,#cf textarea{background:var(--c2);border:0;border-radius:12px}
 .pill{background:var(--c2);color:#d1d1d6}
-.hex{background:var(--hot);color:#fff;clip-path:none;border-radius:50%;width:48px;height:48px;font-size:22px}.stat{grid-template-columns:48px minmax(0,1fr) auto}.stat .hex{width:48px;height:48px;font-size:22px}
+.hex{background:var(--hot);color:#14170a;clip-path:none;border-radius:50%;width:48px;height:48px;font-size:22px}.stat{grid-template-columns:48px minmax(0,1fr) auto}.stat .hex{width:48px;height:48px;font-size:22px}
 .bar{background:var(--c2);box-shadow:none;height:8px}.bar i{background:var(--hot)}
 .vl svg{fill:#ff9f0a}.kn svg{fill:var(--hot)}.kn .big{font-size:30px}.vl b{font:700 24px var(--f)}
-.ach{background:linear-gradient(180deg,#1c1c1f,#141416);border:1px solid #2a2a2e;box-shadow:none;color:var(--mut);font-weight:600}.ach .vraag{font:700 110px/.9 var(--f);color:#fff;text-shadow:none}.ach .tag{background:var(--c2);color:#fff;font-weight:600}
-.voor{border:1px solid #2a2a2e}
-.lv{background:var(--c2);border-radius:12px;padding:3px;gap:3px}.lv button{border-radius:9px;color:var(--mut)}.lv button b{color:#fff;font-weight:600}.lv button[aria-pressed=true]{background:#5a5a5f;box-shadow:none;color:#fff}.lv button[aria-pressed=true] b{color:#fff}.lv button small{opacity:1}
+.ach{background:linear-gradient(180deg,#2b3036,#25292e);border:1px solid #363b42;box-shadow:none;color:var(--mut);font-weight:600}.ach .vraag{font:700 110px/.9 var(--f);color:#fff;text-shadow:none}.ach .tag{background:var(--c2);color:#fff;font-weight:600}
+.voor{border:1px solid #363b42}
+.lv{background:var(--c2);border-radius:12px;padding:3px;gap:3px}.lv button{border-radius:9px;color:var(--mut)}.lv button b{color:#fff;font-weight:600}.lv button[aria-pressed=true]{background:var(--hot);box-shadow:none;color:#14170a}.lv button[aria-pressed=true] b{color:#14170a}.lv button small{opacity:1}
 .okk{background:#5be39a14}.okk svg{fill:#5be39a}
-.st{background:var(--c2);color:var(--mut)}.st.ok{background:#5be39a1c;color:#5be39a}.st.te{background:#2f8cff22;color:#6fb1ff}
-.afk{background:#ff453a14;border:0}.afk strong{color:#ff6961}.afk.wacht{background:#2f8cff14}.afk.wacht strong{color:#6fb1ff}
-.av{color:#000;box-shadow:none;background:var(--c);border-radius:50%}.av[style*="p0"]{color:#fff}
+.st{background:var(--c2);color:var(--mut)}.st.ok{background:#5be39a1c;color:#5be39a}.st.te{background:#c6f43222;color:#c6f432}
+.afk{background:#ff453a14;border:0}.afk strong{color:#ff6961}.afk.wacht{background:#c6f43214}.afk.wacht strong{color:#c6f432}
+.av{color:#000;box-shadow:none;background:var(--c);border-radius:50%}.av[style*="p0"]{color:#14170a}
 .prof .av{border-radius:50%}
 .aftel .big{color:#fff;font-weight:700}
 .dd{background:var(--c2)}.dd span{font:600 14px var(--f)}.dd.nu{box-shadow:inset 0 0 0 2px var(--hot)}
 .vg b{font:700 26px var(--f);color:#48484a}.vg span{font-weight:600}
-.wr button{background:var(--c2);font:600 16px/1 var(--f)}.wr .nu{background:var(--hot);color:#fff}.wr .nu u i:not(.aan){background:#ffffff40}.wr button:disabled{border-color:#ffffff14;color:#3a3a3c}
-.tip .pod{background:radial-gradient(ellipse at 50% 100%,#1d2a3a,transparent 70%)}.zu i{font:700 34px/1 var(--f);color:#000}.zu[style*="p0"] i{color:#fff}
-.bad i{background:var(--c2);color:#fff;box-shadow:none;font:700 20px var(--f)}.bad div:not(.n) i{background:var(--hot)}.bad .n i{background:var(--c2);color:#48484a}
-.ms{background:var(--c2);box-shadow:none}.ms.ik{background:var(--hot)!important;color:#fff!important;box-shadow:none}
+.wr button{background:var(--c2);font:600 16px/1 var(--f)}.wr .nu{background:var(--hot);color:#14170a}.wr .nu u i:not(.aan){background:#14170a40}.wr button:disabled{border-color:#ffffff14;color:#3a3a3c}
+.tip .pod{background:radial-gradient(ellipse at 50% 100%,#2c3a17,transparent 70%)}.zu i{font:700 34px/1 var(--f);color:#000}.zu[style*="p0"] i{color:#14170a}
+.bad i{background:var(--c2);color:#fff;box-shadow:none;font:700 20px var(--f)}.bad div:not(.n) i{background:var(--hot);color:#14170a}.bad .n i{background:var(--c2);color:#48484a}
+.ms{background:var(--c2);box-shadow:none}.ms.ik{background:var(--hot)!important;color:#14170a!important;box-shadow:none}
 .rea button{background:var(--c2);box-shadow:none}.rea button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--hot);background:var(--c2)}
-nav{background:rgba(10,10,10,.92);border-top:1px solid #1c1c1e;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}nav button{color:#8e8e93;font-weight:600;font-size:11px}nav svg{padding:2px 16px;width:24px;height:24px}nav [aria-current=true]{color:var(--hot)}nav [aria-current=true] svg{background:none}
-#msg{background:#2c2c2e;color:#fff;box-shadow:0 10px 30px #000c;border-radius:14px}
-dialog{background:#1c1c1e}#sb{background:#000}#app{background:#000}
-.top button{background:rgba(0,0,0,.55);font-weight:600;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.top .big{font-weight:800;letter-spacing:-.04em}
+nav{background:rgba(26,29,33,.94);border-top:1px solid #2c3036;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}nav button{color:#8e8e93;font-weight:600;font-size:11px}nav svg{padding:2px 16px;width:24px;height:24px}nav [aria-current=true]{color:var(--hot)}nav [aria-current=true] svg{background:none}
+#msg{background:#32373d;color:#fff;box-shadow:0 10px 30px #000c;border-radius:14px}
+dialog{background:#25292e}#sb{background:#1a1d21}#app{background:#1a1d21}
+.top button{background:rgba(26,29,33,.6);font-weight:600;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.top .big{font-weight:800;letter-spacing:-.04em}
 details.tip>summary{font:700 20px var(--f)}details.tip>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg) translateY(-3px);transition:transform .2s}details[open].tip>summary::after{content:"";transform:rotate(-135deg) translateY(-3px)}
 .wie button{background:var(--card);box-shadow:inset 0 0 0 2px var(--c)}
+.okk{background:#c6f43214}.okk svg{fill:#c6f432}.leeg svg{fill:#4a5058}.ms.ik a,.ms.ik .tijd{color:#14170a}
 .leeg svg{fill:#3a3a3c}
 
 .afk{display:grid;gap:4px;background:#ff5a361c;border:1px solid #ff5a3655;border-radius:14px;padding:12px 14px}.afk strong{color:#ff9a80}.st.te{background:#49b6ff26;color:#8fd0ff}.afk.wacht{background:#49b6ff17;border-color:#49b6ff55}.afk.wacht strong{color:#8fd0ff}.afk .fk{margin-top:6px}.breed{grid-column:1/-1}.pl>.b.breed{margin-top:8px}#msg{cursor:pointer}
-.b.doel{display:grid;justify-content:stretch;justify-items:start;gap:2px;padding:12px 16px 13px}.kn svg{width:24px;height:24px}.vl svg{width:24px;height:24px}.lnk{color:#8fd0ff;text-decoration-color:#8fd0ff66;text-underline-offset:3px}
+.b.doel{display:grid;justify-content:stretch;justify-items:start;gap:2px;padding:12px 16px 13px}.kn svg{width:24px;height:24px}.vl svg{width:24px;height:24px}.lnk{color:#c6f432;text-decoration-color:#c6f43266;text-underline-offset:3px}
 </style>
 <div class="pg" id="v4" hidden><div class="ph"><h2 id="ck">Chat</h2><p class="m" id="cw" style="margin-top:4px"></p></div><div id="cm"></div><div id="cl" aria-live="polite"></div><div id="cvb" hidden><img id="cvi" alt="Gekozen foto" src="data:,"><button id="cvx" class="b g">Foto weg</button></div><form id="cf"><button type="button" id="cfb" class="b g" hidden aria-label="Foto kiezen"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M9 4h6l1.500 2.500H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.500a2 2 0 0 1 2-2h3.500zm3 4.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zm0 2a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></svg></button><textarea id="ci" rows="1" maxlength="1000" placeholder="Typ een bericht" aria-label="Bericht"></textarea><button class="b">Stuur</button></form></div>
 <input type="file" id="file" hidden><input type="file" id="cfi" accept="image/jpeg,image/png,image/webp" hidden><input type="file" id="vfi" accept="image/jpeg,image/png,image/webp" hidden></main>
